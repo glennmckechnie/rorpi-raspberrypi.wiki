@@ -113,11 +113,7 @@ Like any free advice, you get what you pay for. But then, I'm not asking for pay
 This is given freely and with the best of intentions, no strings are attached, no promises made. I hope it works for you and please remember that all credit and copyright goes or belongs to the original authors and contributors.
 
 ==I'm in, lets go==
-
-Also known as tl;dr
-
-Next page
-Ropi-tips-1
+That will be the next page then [[ro-raspberrypi-structure]].
 
 == Any tips? ==
 
