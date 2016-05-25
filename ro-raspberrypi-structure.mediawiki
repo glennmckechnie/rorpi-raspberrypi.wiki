@@ -1,0 +1,154 @@
+==ropi-ro-setup==
+
+The file...<>
+
+Contents of ro-raspberrypi-master.zip files and directories essential for configuring the system as read-only.
+
+<pre>
+├── etc/
+│   ├── default/
+│   │   ├── tmpfs
+│   │   └── voyage-util
+│   ├── dphys-swapfile
+│   ├── fstab.ro.obsoletes.voyage-util
+│   ├── init.d/
+│   │   ├── checkroot-bootclean.sh*
+│   │   ├── fake-hwclock*
+│   │   └── voyage-sync*
+│   ├── lighttpd/
+│   │   └── lighttpd.conf
+│   ├── motd
+│   ├── mtab -> /proc/mounts
+│   ├── rc0.d/
+│   │   └── K09voyage-sync -> ../init.d/voyage-sync*
+│   ├── rc6.d/
+│   │   └── K09voyage-sync -> ../init.d/voyage-sync*
+│   ├── rcS.d/
+│   │   └── S12voyage-sync -> ../init.d/voyage-sync*
+│   ├── resolvconf/
+│   │   └── run -> /run/resolvconf/
+│   └── resolv.conf -> /etc/resolvconf/run/resolv.conf
+├── lib/
+│   └── voyage-utils/
+│       └── 100-rpi*
+├── ro/
+│   ├── a-ro-gets-written-to-tmp-and-is-never-synced-back
+│   ├── home/
+│   │   └── pi/
+│   │       └── .bashrc-append
+│   └── var/
+│       ├── lib/
+│       │   ├── dhcp/
+│       │   ├── dhcpcd5/
+│       │   ├── exim4/
+│       │   ├── logrotate/
+│       │   └── ntp/
+│       ├── spool/
+│       │   ├── cron/
+│       │   │   └── crontabs/
+│       │   └── rsyslog/
+│       └── www/
+│           └── html/
+│               └── weewx/
+├── root/
+│   ├── .bash_logout
+│   └── .bashrc-append
+├── tree.html
+└── usr/
+    └── local/
+        └── sbin/
+            ├── fastreboot*
+            ├── remountro*
+            ├── remountrw*
+            ├── remove.docs*
+            ├── rero -> remountro*
+            └── rerw -> remountrw*
+
+</pre>
+
+=== /etc ===
+
+*''motd'' - ropi artwork, version and link
+*''mtab -> /proc/mounts'' - '''an essential''' Replace mtab file with symlink to '/proc/mounts' use  <pre>ln -s /proc/mounts /etc/mtab</pre>
+*''dphys-swapfile'' - configuration file for the swap file - edit it to change the swap files location
+*''fstab.ropi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This obsoletes the init.d/voyage-util file)
+*'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the exisiting resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
+==== /etc/defaults ====
+
+*''tmpfs''  - the essential configuration file for the tmpfs allocates memory size and default directories to be created under /tmp
+*''voyage-util'' - Configuration file for overclocking the pi. The default is set to ondemand - rpi-config can do the same thing
+
+==== /etc/init.d ====
+*''checkroot-bootclean.sh'' edited to allow read write access to clean the directories , needed because we now mount the system as ro at boot time, and don't use init.d/voyage-utils
+*''fake-hwclock'' also a read write modification for the same reasons as above. 
+
+The following is an essential file that configures the tmpfs directories
+*''voyage-sync'' - the work horse syncs tmpfs directories back to the read only media on shutdown and start up.
+
+This is an init daemon file and needs to be configured by the system tools. Use the following commands to perform this 
+<pre>update-rc.d voyage-sync enable</pre>  update-rc.d should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place
+<pre>insserv  -v voyage-sync</pre>  insserv may be required if your system is being difficult.
+We don't use systemd just yet
+
+==== /etc/lighttpd ====
+*''lighttpd.conf'' - The configuration file for my choice of web server.
+*'''apt-get install lighttpd''' # then copy the above version of lighttpd.conf and use it as the configuration file
+
+==== /etc/resolv.conf ====
+*'''run -> /run/resolvconf''' - replace the existing run file with a symlink to ''/run/resolv.conf'' <pre>ln -sf /run/resolv.conf /etc/run</pre>
+
+===/lib/voyage-utils===
+
+*''100-rpi'' - config for processor speed change (now called from ''/etc/init.d/voyage-sync'' )
+
+===/ro===
+
+Any file that needs write access during the system run time needs to be shifted into this directory so that it can be suitably placed.
+On startup these files are copied to /tmp and symlinked back to their original locations.  (its tempting to write a script to do these, but they rarely need to be configured ???)
+
+ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will remain. 
+If you want to keep any contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere (see voyage-util and notes on $SYNCDIRS )
+====/home/pi/====
+*''.bashrc-append'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time delay of the status of the / file system - eg
+<pre>
+READ WRITE : xterm root@ropi:/etc
+or
+read only : xterm root@ropi:/etc
+</pre>
+
+Don't move your whole home directory here, remember that memory is precious.
+If you want your whole ~/ directory tree writeable, or if you want to try running your X Desktop then move all this to its own USBdrive and mount it there as a writeble directory. It will be less grief in the end and the only thing that should fall over then is your home directory, not the OS.
+
+====/var/lib====
+The following directories need to be created so that the daemons can write their occasional status file and remain happy. We aim to please!
+
+<pre>
+/var/lib/dhcp
+/var/lib/dhcpcd5
+/var/lib/logrotate
+/var/lib/ntp
+</pre>
+
+====/var/spool====
+The following directories also need to be created so that the daemons can write their occasional status file and remain happy. We aim to please!
+<pre>
+/var/spool/cron/crontabs
+/var/spool/rsyslog
+</pre>
+
+====/var/www/html/weewx ====
+An empty directory required for the weewx webserver - (Contents created under this will disappear on reboot, a new set will appear after weewx restarts)
+
+=== /usr/local/sbin ===
+
+*''fastreboot'' - script for fast reboot (no sync to hard drive - files in memory are always lost!)
+*''remountro'' - script to mount / as read only (/boot also included, swap file turned off)
+*''remountrw'' - script to mount / as read write (/boot also included, swap file turned on)
+*''remove.docs'' - script to remove excess baggage from / - READ first and understand what it does. Use only if really needed
+*'''rero -> remountro''' - convenience symlink, also aliased in your ~/.bashrc files
+*'''rerw -> remountrw''' - convenience symlink, also aliased in your ~/.bashrc files optional, create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
+<pre>
+cd  /usr/local/sbin
+ln remountro rero
+ln remountrw rerw
+</pre>
