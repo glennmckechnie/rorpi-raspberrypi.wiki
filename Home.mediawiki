@@ -117,7 +117,4 @@ That will be the next page then [[ro-raspberrypi-structure]].
 
 == Any tips? ==
 
-One or Two.
-
-Next page
-Ropi-tips-2
+One or Two. Find them at  [[ro-raspberrypi-tips]].
