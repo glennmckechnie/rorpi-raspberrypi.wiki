@@ -19,12 +19,12 @@ Contents of ro-raspberrypi-master.zip files and directories essential for config
 │   ├── fstab.ro.obsoletes.voyage-util
 │   ├── init.d/
 │   │   ├── checkroot-bootclean.sh*
-│   │   ├── fake-hwclock*
 │   │   └── voyage-sync*
 │   ├── lighttpd/
 │   │   └── lighttpd.conf
 │   ├── motd
 │   ├── mtab -> /proc/mounts
+│   ├── ntp.conf
 │   ├── rc0.d/
 │   │   └── K09voyage-sync -> ../init.d/voyage-sync*
 │   ├── rc6.d/
@@ -79,6 +79,7 @@ Contents of ro-raspberrypi-master.zip files and directories essential for config
 
 *''motd'' - ropi artwork, version and link
 *''mtab -> /proc/mounts'' - '''an essential''' Replace mtab file with symlink to '/proc/mounts' use  <pre>ln -s /proc/mounts /etc/mtab</pre>
+*''ntp.conf'' - this is the default file but is included as a reminder that you can change the servers to local ones. it also has 2 lines (for ip6 that were causing me bother)
 *''dphys-swapfile'' - configuration file for the swap file - edit it to change the swap files location
 *''fstab.ropi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the following line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre>
 
@@ -90,7 +91,6 @@ Contents of ro-raspberrypi-master.zip files and directories essential for config
 
 ==== /etc/init.d ====
 *''checkroot-bootclean.sh'' edited to allow read write access to clean the directories , needed because we now mount the system as ro at boot time, and don't use init.d/voyage-utils
-*''fake-hwclock'' also a read write modification for the same reasons as above. 
 
 The following is an essential file that configures the tmpfs directories
 *''voyage-sync'' - the work horse syncs tmpfs directories back to the read only media on shutdown and start up.
