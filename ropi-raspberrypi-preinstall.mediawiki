@@ -43,7 +43,9 @@ apt-get remove --purge --auto-remove systemd
 </pre>
 and reboot to make sure that all is well.
 
-===Remove any surplus packages - optional===
+===Remove any surplus packages - mostly optional===
+We can remove the fake-hwclock as we have ntp running and we need the correct time for weewx to run properly. We are connected to the net aren't we? If not, you better look at installing a RTC module to be able to accurately track time. 
+ apt-get purge fake-hwclock
 
 It's your choice but you may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages. It's your choice. To help with that decision (either now or later) run the following and look at the generated text file. That's what you have installed.
 <pre>
