@@ -5,6 +5,8 @@ The file...<>
 Contents of ro-raspberrypi-master.zip files and directories essential for configuring the system as read-only.
 
 <pre>
+├── boot
+│   └── cmdline.txt
 ├── etc/
 │   ├── default/
 │   │   ├── tmpfs
@@ -65,13 +67,17 @@ Contents of ro-raspberrypi-master.zip files and directories essential for config
             └── rerw -> remountrw*
 
 </pre>
+=== /boot ===
+*''cmdline.txt'' this now includes '''fastboot noswap r''' to ensure we start in the right conditions. fatsboot skips any file system checks, noswap disables the swap (although we do can use one still), and ro forces read only mode on boot up which forces furthe changes in a couple of init.d files, but also removes the need for ''/etc/init.d/voyage-util''. 
+
 
 === /etc ===
 
 *''motd'' - ropi artwork, version and link
 *''mtab -> /proc/mounts'' - '''an essential''' Replace mtab file with symlink to '/proc/mounts' use  <pre>ln -s /proc/mounts /etc/mtab</pre>
 *''dphys-swapfile'' - configuration file for the swap file - edit it to change the swap files location
-*''fstab.ropi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This obsoletes the init.d/voyage-util file)
+*''fstab.ropi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the following line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre>
+
 *'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the exisiting resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
 ==== /etc/defaults ====
 
