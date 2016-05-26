@@ -70,6 +70,9 @@ apt-get install mc byobu bootlogd multitail gdisk vim-gtk lsof
 #apt-get install exim4-daemon-light ???? optional
 </pre>
 
+and these for system stats and testing ''iotop'' and ''iostat''
+ apt-get install iotop sysstat
+
 ==install weewx==
 You could install weewx now, but it's far easier (that means:- less trouble) to wait until you have the system running smoothly in its read only state.
 
