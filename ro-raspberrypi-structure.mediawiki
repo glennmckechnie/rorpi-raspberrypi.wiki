@@ -1,6 +1,6 @@
 ==ropi-ro-setup==
 
-The file...<>
+The file...<is yet to be uploaded>
 
 Contents of ro-raspberrypi-master.zip files and directories essential for configuring the system as read-only.
 
@@ -158,3 +158,32 @@ cd  /usr/local/sbin
 ln remountro rero
 ln remountrw rerw
 </pre>
+
+==Completion - check weewx==
+Once all the above is in place on the system, it should ''reboot'' and start up without any issues - Hah!
+
+No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place and that shouldn't require much work, if any at all, then go back and [https://github.com/glennmckechnie/ro-raspberrypi/wiki/ro-raspberrypi-preinstall#install_weewx install weewx]
+If you already installed weewx, start it up again and check the logs.
+
+If you've followed the path above, you should find a database under ''/var/lib'' and the exact same database under ''/tmp/var/lib''. That's '''tmpfs''' and '''bind mounts''' at work - for us.
+The same logic applies for ''/var/www/html/weewx'' It also exists as ''/tmp/var/www/html/weewx''. 
+
+==How to use==
+
+To configure weewx (or anything else from now on) you'll be making ample use of the '''rerw''' and '''rero''' shortcuts.
+
+If you're finding that's a lot of fiddling then work out how to move that config file over to a writable portion some-where else, symlink it back to where it came from - so that the move is transparent to weewx or whatever - and then preserve the contents between reboots.
+
+===Remember===
+*That the'' /ro'' directory is never preserved between reboots.
+*That the $SYNC_DIRS as configured by voyage-sync are preserved between reboots. 
+*That backups are of course your responsibility
+*That you can use any combination of writeable or read only that suits you. We've locked up the SDcard. Extra drives or USBsticks are a solution if you have the free slots.
+*Then there is the network and pushing files to other machines.
+
+
+==What's left to do==
+
+Use it!
+
+There are a few tips at the last page [[ro-raspberrypi-tips]]
