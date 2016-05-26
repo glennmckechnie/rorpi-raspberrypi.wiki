@@ -1,6 +1,6 @@
 ==ropi-ro-setup==
 
-The file...<is yet to be uploaded>
+The file...is yet to be uploaded
 
 Contents of ro-raspberrypi-master.zip files and directories essential for configuring the system as read-only.
 
