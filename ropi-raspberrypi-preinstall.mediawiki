@@ -68,12 +68,12 @@ apt-get install lighttpd sqlite3
 These are the ones I like to have around - your list could well be different.
 
 <pre>
-apt-get install mc byobu bootlogd multitail gdisk vim-gtk lsof 
+apt-get install mc lynx byobu bootlogd multitail gdisk vim-gtk stress-ng
 #apt-get install exim4-daemon-light ???? optional
 </pre>
 
-and these for system stats and testing ''iotop'' and ''iostat''
- apt-get install iotop sysstat
+and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''
+ apt-get install iotop sysstat lsof 
 
 ==install weewx==
 You could install weewx now, but it's far easier (that means:- less trouble) to wait until you have the system running smoothly in its read only state.
