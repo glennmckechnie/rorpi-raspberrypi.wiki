@@ -6,7 +6,7 @@ I add .org to the end of the name, you'll work out your own method.
 ==Contents of file==
 The file...is yet to be uploaded
 
-Contents of ro-raspberrypi-master.zip files and directories essential for configuring the system as read-only.
+Contents of ro-raspberrypi-master.zip files and directories essential for configuring this setup (a weewx system) as read-only.
 
 <pre>
 ├── boot
@@ -113,10 +113,11 @@ We don't use systemd just yet
 
 ===/ro===
 
-Any file that needs write access during the system run time needs to be shifted into this directory so that it can be suitably placed.
-On startup these files are copied to /tmp and symlinked back to their original locations.  (its tempting to write a script to do these, but they rarely need to be configured ???)
+Any file that needs write access when the system is running, needs to be shifted into this directory so that it can be suitably placed.
+On startup these files are copied to /tmp and symlinked from there back to their original locations.  (its tempting to write a script to do these, but they rarely need to be configured ???)
 
-ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will remain. 
+When this HowTo is completed and you reboot the system for the first time be aware that ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will obviously remain but most of these are just directory stubs.
+ 
 If you want to keep any contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere (see voyage-util and notes on $SYNCDIRS )
 ====/home/pi/====
 *''.bashrc-append'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time delay of the status of the / file system - eg
