@@ -97,4 +97,4 @@ Describe the issue clearly. Add any supporting documentation that you think may 
 *http://blog.pi3g.com/2014/04/make-raspbian-system-read-only/
 
 ==It's all too much, I want my old pi back==
-You need...[[ro-raspberrypi-urestore]]
+You need...[[ropi-raspberrypi-urestore]]
