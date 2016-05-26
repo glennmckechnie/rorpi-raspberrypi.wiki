@@ -115,11 +115,14 @@ This is given freely and with the best of intentions, no strings are attached, n
 Split into two pages, do them both,and in order
 
 ===Preparation===
-That will be the next page then [[ro-raspberrypi-preinstall]]
+That will be the next page then [[ropi-raspberrypi-preinstall]]
 
 ===Installation===
-The actual read root installation description is at [[ro-raspberrypi-structure]].
+The actual read root installation description is at [[ropi-raspberrypi-structure]].
 
 == Any tips? ==
 
-One or Two. Find them at  [[ro-raspberrypi-tips]].
+One or Two. Find them at  [[ropi-raspberrypi-tips]].
+
+==How permanent is it?==
+What was done, can be undone.[[ropi-raspberrypi-urestore]]
