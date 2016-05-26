@@ -167,7 +167,7 @@ ln remountrw rerw
 ==Completion - check weewx==
 Once all the above is in place on the system, it should ''reboot'' and start up without any issues - Hah!
 
-No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place and that shouldn't require much work, if any at all, then go back and [https://github.com/glennmckechnie/ro-raspberrypi/wiki/ro-raspberrypi-preinstall#install_weewx install weewx]
+No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place and that shouldn't require much work, if any at all, then go back and [https://github.com/glennmckechnie/ro-raspberrypi/wiki/ropi-raspberrypi-preinstall#install_weewx install weewx]
 If you already installed weewx, start it up again and check the logs.
 
 If you've followed the path above, you should find a database under ''/var/lib'' and the exact same database under ''/tmp/var/lib''. That's '''tmpfs''' and '''bind mounts''' at work - for us.
@@ -191,4 +191,4 @@ If you're finding that's a lot of fiddling then work out how to move that config
 
 Use it!
 
-There are a few tips at the last page [[ro-raspberrypi-tips]]
+There are a few tips at the last page [[ropi-raspberrypi-tips]]
