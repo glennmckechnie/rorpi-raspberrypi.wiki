@@ -1,5 +1,9 @@
-==ropi-ro-setup==
+==Common sense==
+Rule #1 Always keep an original when some stranger tells you to replace a file or directory. Heck, I do it for those I know and trust!
 
+I add .org to the end of the name, you'll work out your own method.
+
+==Contents of file==
 The file...is yet to be uploaded
 
 Contents of ro-raspberrypi-master.zip files and directories essential for configuring the system as read-only.
