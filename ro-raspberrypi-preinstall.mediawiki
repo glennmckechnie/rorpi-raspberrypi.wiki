@@ -1,0 +1,96 @@
+==Install Raspbian==
+Available at https://www.raspberrypi.org/downloads/raspbian/
+
+I used the full package for this HowTo 
+<pre>
+Raspbian Jessie
+Full desktop image based on Debian Jessie
+Version: May 2016
+Release date: 2016-05-10
+</pre>
+
+It shouldn't matter which you use, the Lite version probably just means you'll add more packages than you'll take away. It should still be a valid option.
+==Prepare the system==
+===Sudo===
+Just a note, you won't find ''sudo'' prefixing many commands in these instructions. We are working at the root system level anyway so we can't get any closer to the coal face than that. If something goes wrong, sudo doesn't supply enough distance.
+
+Why are we running at the "root system level anyway?" 
+Because we are logged in as root (using '''sudo -i''' from your ''pi'' account?) There's a lot of command line work in between what has been listed in these notes and its completion. If you want to do it all from your pi account "then you do like a challenge" is probably the best way to put it.
+
+Live on the edge - switch to the root account and at the worst you may be able to tell a good story or two at the campfire.
+
+Once everything is up and running that's another story of course.
+
+===Update the system===
+Run these commands before doing anything else to the fresh installation...
+<pre>
+apt-get update
+apt-get dist-upgrade
+</pre>
+then reboot the Pi to cement any changes made.
+
+=== remove systemd===
+Having done the above we then remove systemd.
+
+Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d. Besides I'm way more familiar with the sysV init commands, and it's redundant in this case.
+
+If you want to continue with this read only HowTo , '''and''' keep systemd on the system then let me know how it goes, and what mods to make. I don't recall any one saying '''Don't''' and I believe it is worth trying, if only to make the process easier - plus it's probably inevitable at sometime soon. King Canute and tides/waves comes to mind.
+
+So, taking selected advice from http://without-systemd.org/wiki/index.php/Main_Page we then
+<pre>
+apt-get install sysvinit-core sysvinit-utils
+apt-get remove --purge --auto-remove systemd
+</pre>
+and reboot to make sure that all is well.
+
+===Remove any surplus packages - optional===
+
+It's your choice but you may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages. It's your choice. To help with that decision (either now or later) run the following and look at the generated text file. That's what you have installed.
+<pre>
+dpkg --get-selections > ~/`date +%Y%m%d%H%M`-`hostname`-package-selections
+</pre>
+
+I've removed the following and am happy with the result.
+<pre>
+apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common samba-libs squeak-plugins-scratch squeak-vm
+apt-get -f install
+apt-get autoremove
+</pre>
+
+===install any extras===
+You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database/s. 
+<pre>
+apt-get install lighttpd sqlite3
+</pre>
+
+These are the ones I like to have around - your list could well be different.
+
+<pre>
+apt-get install mc byobu bootlogd multitail gdisk vim-gtk lsof 
+#apt-get install exim4-daemon-light ???? optional
+</pre>
+
+==install weewx==
+You could install weewx now, but it's far easier (that means:- less trouble) to wait until you have the system running smoothly in its read only state.
+
+The lighttpd webserver needs configuring, as does the database location for weewx and these are best configured, or set up in their new locations first.
+
+Follow the instructions at http://www.weewx.com/docs/debian.htm to install this package.
+Pay attention to the fact that you will need to run apt-get after you think you've installed it.
+
+ apt-get update
+ apt-get -f install
+
+This will install any required dependencies and it should now be running.
+
+If you installed it after you've setup the system as read only and have your Ropi (that's what it is when we are finished) running then you can continue on and trouble shoot that installation. Hopefully all will be good and you can walk away with a "job well done" smile.
+
+If you've done this before the Ropi is setup properly, then run <pre>/etc/init.d/weewx stop</pre> and move onto the next steps. There is a way to go before the weewx installation can be completed.
+
+==Configuring as read only == 
+
+The next thing to do is perform the actual read root installation and that is described at [[ro-raspberrypi-structure]].
+
+
+
+
