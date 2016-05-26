@@ -54,7 +54,7 @@ dpkg --get-selections > ~/`date +%Y%m%d%H%M`-`hostname`-package-selections
 
 I've removed the following and am happy with the result.
 <pre>
-apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common samba-libs squeak-plugins-scratch squeak-vm
+apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common samba-libs squeak-plugins-scratch squeak-vm supercollider
 apt-get -f install
 apt-get autoremove
 </pre>
