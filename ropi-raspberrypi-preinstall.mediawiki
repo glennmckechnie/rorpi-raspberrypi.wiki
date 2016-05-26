@@ -89,7 +89,7 @@ If you've done this before the Ropi is setup properly, then run <pre>/etc/init.d
 
 ==Configuring as read only == 
 
-The next thing to do is perform the actual read root installation and that is described at [[ro-raspberrypi-structure]].
+The next thing to do is perform the actual read root installation and that is described at [[ropi-raspberrypi-structure]].
 
 
 
