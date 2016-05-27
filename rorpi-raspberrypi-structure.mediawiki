@@ -77,11 +77,11 @@ Contents of ro-raspberrypi-master.zip files and directories essential for config
 
 === /etc ===
 
-*''motd'' - ropi artwork, version and link
+*''motd'' - rorpi artwork, version and link
 *''mtab -> /proc/mounts'' - '''an essential''' Replace mtab file with symlink to '/proc/mounts' use  <pre>ln -s /proc/mounts /etc/mtab</pre>
 *''ntp.conf'' - this is the default file but is included as a reminder that you can change the servers to local ones. it also has 2 lines (for ip6 that were causing me bother)
 *''dphys-swapfile'' - configuration file for the swap file - edit it to change the swap files location
-*''fstab.ropi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the following line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre>
+*''fstab.rorpi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the following line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre>
 
 *'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the exisiting resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
 ==== /etc/defaults ====
@@ -122,9 +122,9 @@ If you want to keep any contents of these directories, or file changes once the 
 ====/home/pi/====
 *''.bashrc-append'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time delay of the status of the / file system - eg
 <pre>
-READ WRITE : xterm root@ropi:/etc
+READ WRITE : xterm root@rorpi:/etc
 or
-read only : xterm root@ropi:/etc
+read only : xterm root@rorpi:/etc
 </pre>
 
 Don't move your whole home directory here, remember that memory is precious.
@@ -167,7 +167,7 @@ ln remountrw rerw
 ==Completion - check weewx==
 Once all the above is in place on the system, it should ''reboot'' and start up without any issues - Hah!
 
-No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place and that shouldn't require much work, if any at all, then go back and [https://github.com/glennmckechnie/ro-raspberrypi/wiki/ropi-raspberrypi-preinstall#install_weewx install weewx]
+No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place and that shouldn't require much work, if any at all, then go back and [https://github.com/glennmckechnie/ro-raspberrypi/wiki/rorpi-raspberrypi-preinstall#install_weewx install weewx]
 If you already installed weewx, start it up again and check the logs.
 
 If you've followed the path above, you should find a database under ''/var/lib'' and the exact same database under ''/tmp/var/lib''. That's '''tmpfs''' and '''bind mounts''' at work - for us.
@@ -191,4 +191,4 @@ If you're finding that's a lot of fiddling then work out how to move that config
 
 Use it!
 
-There are a few tips at the last page [[ropi-raspberrypi-tips]]
+There are a few tips at the last page [[rorpi-raspberrypi-tips]]
