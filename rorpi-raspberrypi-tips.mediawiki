@@ -89,12 +89,14 @@ Describe the issue clearly. Add any supporting documentation that you think may 
 *https://wiki.debian.org/ReadonlyRoot
 
 ===Links to other read-only pi tutorials===
+Once I could find nothing, now I'm over them...
 
 *http://petr.io/2015/11/09/read-only-raspberry-pi-with-jessie/
 *http://hallard.me/raspberry-pi-read-only/
 *http://k3a.me/how-to-make-raspberrypi-truly-read-only-reliable-and-trouble-free/
 *http://blog.gegg.us/2014/03/a-raspbian-read-only-root-fs-howto/
 *http://blog.pi3g.com/2014/04/make-raspbian-system-read-only/
-
+*https://openenergymonitor.org/emon/node/5331
+*https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=22596
 ==It's all too much, I want my old pi back==
 You need...[[rorpi-raspberrypi-urestore]]
