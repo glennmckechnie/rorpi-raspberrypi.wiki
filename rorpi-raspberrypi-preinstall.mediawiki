@@ -88,13 +88,13 @@ Pay attention to the fact that you will need to run apt-get after you think you'
 
 This will install any required dependencies and it should now be running.
 
-If you installed it after you've setup the system as read only and have your Ropi (that's what it is when we are finished) running then you can continue on and trouble shoot that installation. Hopefully all will be good and you can walk away with a "job well done" smile.
+If you installed it after you've setup the system as read only and have your Rorpi (that's what it is when we are finished) running then you can continue on and trouble shoot that installation. Hopefully all will be good and you can walk away with a "job well done" smile.
 
-If you've done this before the Ropi is setup properly, then run <pre>/etc/init.d/weewx stop</pre> and move onto the next steps. There is a way to go before the weewx installation can be completed.
+If you've done this before the Rorpi is setup properly, then run <pre>/etc/init.d/weewx stop</pre> and move onto the next steps. There is a way to go before the weewx installation can be completed.
 
 ==Configuring as read only == 
 
-The next thing to do is perform the actual read root installation and that is described at [[ropi-raspberrypi-structure]].
+The next thing to do is perform the actual read root installation and that is described at [[rorpi-raspberrypi-structure]].
 
 
 
