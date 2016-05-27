@@ -89,7 +89,7 @@ Describe the issue clearly. Add any supporting documentation that you think may 
 *https://wiki.debian.org/ReadonlyRoot
 
 ===Links to other read-only pi tutorials===
-Once I could find nothing, now I'm over them...
+Once I could find nothing, now I'm tripping over them...
 
 *http://petr.io/2015/11/09/read-only-raspberry-pi-with-jessie/
 *http://hallard.me/raspberry-pi-read-only/
