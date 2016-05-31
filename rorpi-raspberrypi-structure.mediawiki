@@ -142,9 +142,9 @@ ln -sf /run/resolv.conf run
 
 ===/ro===
 Any file that needs write access when the system is running, needs to be shifted into this directory so that it can be suitably placed.
-On startup these files are copied to /tmp and they require to be symlinked from their original locations to there new ones. It's laborious and   (its tempting to write a script to do the symlinking, but they rarely need to be configured.)
+On startup these files are copied to /tmp and they are required to be symlinked from their original locations to their new ones. It's laborious and its tempting to write a script to do the symlinking, but they rarely need to be re-configured once done. If ntp is not working or dhcp is borked or resolving names won't work, then chances are the symlinks are missing or tangled, or something else is just plain foobar'd in this setup.
 
-Keep your wits about you, because this can get a little confusing,  but you'll need to delete the parent directories and recreate that deleted directory with a symlink pointing to the new location. The following covers the entries in /ro as listed above, providing the directories are empty! 
+Keep your wits about you, because this can get a little confusing. You need to delete the parent directories of anything moved here and recreate that deleted directory with a symlink pointing to its new location - in short it will have /tmp prepended to the path. The following covers the entries in /ro as listed above, providing the directories are empty! At the least it will give you the idea. 
 
 <pre>
  rmdir /var/cache/unbound && ln -sf /tmp/var/cache/unbound /var/cache/unbound
@@ -155,11 +155,11 @@ Keep your wits about you, because this can get a little confusing,  but you'll n
  rmdir /var/spool/cron && ln -sf /tmp/var/spool/cron /var/spool/cron
  rmdir /var/spool/rsyslog && ln -sf /tmp/var/spool/rsyslog /var/spool/rsyslog
  rmdir /var/www/html && ln -sf /tmp/var/www/html /var/www/html
-<pre>
-We don't need to preserve anything below the levels shown, they should be recreated when the system retsarts, or the daemon next writes to the location. If the parent directories are there (eg /var/www/html) then the subdirectories and files will all be recreated (eg:/var/www/html/weewx/NOAA and etc)
+</pre>
+We don't need to preserve anything below the levels shown, they should be recreated when the system retsarts, or the daemon next writes to the new location. If the parent directories are there (eg /var/www/html) then the subdirectories and files will all be recreated (eg:/var/www/html/weewx/NOAA and etc)
 If you add any of your own to /ro this action will need to be emulated for them.
 
-When this HowTo is completed and you reboot the system for the first time be aware that ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will obviously remain but most of these are just directory stubs.
+When this HowTo is completed and you reboot the system for the first time be aware that ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will obviously remain but these are generally just directory stubs.
  
 If you want to keep any contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere (see voyage-util and notes on $SYNCDIRS )
 
@@ -171,9 +171,9 @@ This is a stub for the addition of any small files that need write access (such 
 If you want your whole ~/ directory tree writeable, or if you want to try running your X Desktop then move all this to its own USBdrive and mount it there as a writeable directory. It will be less grief in the end and the only thing that should fall over then is your home directory, not the OS.
 
 ====/root====
-*''.bash_logout.rorpi'' append this to your existing ''~/.bash_logout''file or if there is none, use it to create a new one. It remounts the drive as read-only each time you logout, or it attempts to. I find it useful and it minimizes the risk you'll walk away leaving the system in read-write mode.
+*''.bash_logout.rorpi'' append this to your existing ''~/.bash_logout''file or if there is none, use it to create a new one. It remounts the drive as read-only each time you logout, or at least it attempts to. I find it useful and it minimizes the risk you'll walk away leaving the system in read-write mode.
  cat .bash_logout.rorpi >> ~/.bash_logout
-also append it to the skeleton files in /etc/skel
+also append it to the skeleton files in /etc/skel for any new users.
  cat .bash_logout.rorpi >> /etc/skel/.bash_logout
 *''.bashrc-append.rorpi'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time display of the status of the / file system - eg
 <pre>
@@ -182,14 +182,15 @@ or
 read only : xterm root@rorpi:/etc
 </pre>
 The same applies here, copy it, source it, or append it and ditto for ''/etc/skel''
-<pre>
+
  cat .bashrc-append.rorpi >> ~/.bashrc
  cat .bashrc-append.rorpi >> /etc/skel/.bashrc
+
 or copy the file to your home directory and source it by...
  echo ". ~/.bashrc-append.rorpi" >> ~/.bashrc
 
 ====/var/lib====
-The following directories need to be created so that the daemons can write their occasional status file and remain happy. We aim to please!
+The following directories need to be created so that the daemons can write their occasional status file and remain happy. Remember the symlinks to be created, as per above.
 
 <pre>
 /var/lib/dhcp
@@ -199,14 +200,14 @@ The following directories need to be created so that the daemons can write their
 </pre>
 
 ====/var/spool====
-The following directories also need to be created so that the daemons can write their occasional status file and remain happy. We aim to please!
+The following directories also need to be created so that the daemons can write their occasional status file and remain happy. Again, Remember the symlinks to be created, as per above.
 <pre>
 /var/spool/cron/crontabs
 /var/spool/rsyslog
 </pre>
 
 ====/var/www/html/weewx ====
-An empty directory required for the weewx webserver when it is hosted locally. The contents created under this will disappear on reboot, but a new set will appear after weewx restarts again.
+An empty directory required for the weewx webserver when it is hosted locally. The contents created under this will disappear on reboot, but a new set will appear after weewx restarts again. Finally, Remember the symlinks to be created, as per above.
 
 === /usr/local/sbin ===
 
