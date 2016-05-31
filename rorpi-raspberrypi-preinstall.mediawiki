@@ -20,7 +20,7 @@ Release date: 2016-05-10
 Kernel version: 4.4
 </pre>
 
-So it doesn't matter which you use, the Lite version just means you'll add more packages than you'll take away. It's a valid option.
+So it doesn't matter which you use, the Lite version probably just means you'll add more packages than you'll take away. It's certainly a valid option.
 ==Prepare the system==
 ===Sudo===
 Just a note, you won't find ''sudo'' prefixing many commands in these instructions. We are working at the root system level anyway so we can't get any closer to the coal face than that. If something goes wrong, sudo doesn't supply enough distance.
@@ -42,17 +42,16 @@ apt-get dist-upgrade
 While we're here, it's worth running raspi-config and set a few things up.
  raspi-config
 
-The file system should have expanded to fill the drive on boot-up, select the '''Expand Filesystem'''option if it didn't, or your unsure - don't reboot yet.
-Select your preferred '''Boot option'''
-''' Internationalisation Options''' now is a good time to set your locale, timezone etc.
+The file system should have expanded to fill the drive on boot-up, select the '''Expand Filesystem''' option if it didn't, or your unsure - but don't reboot yet.
+Select your preferred '''Boot option''' then select ''' Internationalisation Options''' as now is a good time to set your locale, timezone etc.
 Do anything else on that first menu, then go to option 9 '''Advanced Options''' and run through that list.
-*'''BUT DON'T''' skip the A3 option, '''Memory Split''' - set it to 16, it's all you should need, plus some.
-Once you've finished wit that configuration, it would be best to reboot the Pi and cement any changes that were made.
+*'''BUT DO''' go to the A3 option, '''Memory Split''' - and set the value there to 16, it's all you should need, plus some.
+Once you've finished with that configuration step, it would be best to reboot the Pi and cement any changes that were made.
 
 === remove systemd===
 Having done the above we then remove systemd.
 
-Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d. Besides I'm way more familiar with the sysV init commands, and it's redundant in this case.
+Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d. Besides I'm way more familiar with the sysV init commands, and systemd is redundant in this case.
 
 If you want to continue with this read only HowTo , '''and''' keep systemd on the system then let me know how it goes, and what mods to make. I don't recall any one saying '''Don't''' and I believe it is worth trying, if only to make the process easier - plus it's probably inevitable at sometime soon. King Canute and tides/waves comes to mind.
 
@@ -100,7 +99,7 @@ apt-get autoremove # but this will.
 </pre>
 
 ==install weewx==
-You could install weewx now, but it's far easier (that means:- less trouble) to wait until you have the system running smoothly in its read only state.
+You can install weewx now and that will give you a standard install. There's no read only setup done yet, that is the next step so you'll be writing directly to the SDCard. But you will have a working installation at the end of this page...
 
 The lighttpd webserver needs configuring, as does the database location for weewx and these are best configured, or set up in their new locations first.
 
@@ -109,11 +108,12 @@ Pay attention to the fact that you will need to run apt-get after you think you'
 
  apt-get update
  apt-get -f install
+This will install any required dependencies and it should now be running.
 
-If you messed up (Lat and Long Co-ords?), or want to redo the configuration of weewx then you can run the following command again. 
+If you messed up (Lat and Long Co-ords?), or want to redo the configuration of weewx then you can run the following command at anytime. 
   dpkg-reconfigure weewx
 
-If you're running the lighttpd webserver as suggested above, you'll need to edit /etc/weewx/weewx.conf and change the webservers path by adding /html to the path in HTML_ROOT, as follows
+If you're running the lighttpd webserver as suggested above, you'll also need to edit /etc/weewx/weewx.conf and change the webservers path by inserting /html into the path in HTML_ROOT, as follows
 <pre>
 [...]
 [StdReport]
@@ -125,16 +125,15 @@ If you're running the lighttpd webserver as suggested above, you'll need to edit
     HTML_ROOT = /var/www/html/weewx
 [...]
 </pre>
+Note:- Neither of those changes above will take affect until weewx is restarted. Weewx reads its main configuration file on start up only.
+ sudo /etc/init.d/weewx stop
+ sudo /etc/init.d/weewx start
 
-This will install any required dependencies and it should now be running.
-
-If you installed it after you've setup the system as read only and have your Rorpi (that's what it is when we are finished) running then you can continue on and trouble shoot that installation. Hopefully all will be good and you can walk away with a "job well done" smile.
-
-If you've done this before the Rorpi is setup properly, then run <pre>/etc/init.d/weewx stop</pre> and move onto the next steps. There is a way to go before the weewx installation can be completed.
+That completes a read write, or standard installation of weewx, on a Raspberry Pi.
 
 ==Configuring as read only == 
 
-The next thing to do is perform the actual read root installation and that is described at [[rorpi-raspberrypi-structure]].
+The next step is to perform the actual read-only root installation and that is described at [[rorpi-raspberrypi-structure]].
 
 
 
