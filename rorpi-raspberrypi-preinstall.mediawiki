@@ -1,21 +1,32 @@
 ==Install Raspbian==
 Available at https://www.raspberrypi.org/downloads/raspbian/
 
-I used the full package for this HowTo 
+I used the full package for the initial install on a Pi 2B  
 <pre>
 Raspbian Jessie
 Full desktop image based on Debian Jessie
 Version: May 2016
 Release date: 2016-05-10
+Kernel version: 4.4
 </pre>
 
-It shouldn't matter which you use, the Lite version probably just means you'll add more packages than you'll take away. It should still be a valid option.
+and then verified it with the lite version on a Pi 3
+
+<pre>
+Raspbian Jessie Lite
+Minimal image based on Debian Jessie
+Version: May 2016
+Release date: 2016-05-10
+Kernel version: 4.4
+</pre>
+
+So it doesn't matter which you use, the Lite version just means you'll add more packages than you'll take away. It's a valid option.
 ==Prepare the system==
 ===Sudo===
 Just a note, you won't find ''sudo'' prefixing many commands in these instructions. We are working at the root system level anyway so we can't get any closer to the coal face than that. If something goes wrong, sudo doesn't supply enough distance.
 
 Why are we running at the "root system level anyway?" 
-Because we are logged in as root (using '''sudo -i''' from your ''pi'' account?) There's a lot of command line work in between what has been listed in these notes and its completion. If you want to do it all from your pi account "then you do like a challenge" is probably the best way to put it.
+Because we are logged in as root (using '''sudo -i''' from your ''pi'' account.) There's a lot of command line work in between what has been listed in these notes and its completion. If you want to do it all from your pi account "then you do like a challenge" is probably the best way to put it.
 
 Live on the edge - switch to the root account and at the worst you may be able to tell a good story or two at the campfire.
 
@@ -27,7 +38,16 @@ Run these commands before doing anything else to the fresh installation...
 apt-get update
 apt-get dist-upgrade
 </pre>
-then reboot the Pi to cement any changes made.
+
+While we're here, it's worth running raspi-config and set a few things up.
+ raspi-config
+
+The file system should have expanded to fill the drive on boot-up, select the '''Expand Filesystem'''option if it didn't, or your unsure - don't reboot yet.
+Select your preferred '''Boot option'''
+''' Internationalisation Options''' now is a good time to set your locale, timezone etc.
+Do anything else on that first menu, then go to option 9 '''Advanced Options''' and run through that list.
+*'''BUT DON'T''' skip the A3 option, '''Memory Split''' - set it to 16, it's all you should need, plus some.
+Once you've finished wit that configuration, it would be best to reboot the Pi and cement any changes that were made.
 
 === remove systemd===
 Having done the above we then remove systemd.
@@ -37,29 +57,13 @@ Not that I have anything against systemd, but in this case we are using quite a 
 If you want to continue with this read only HowTo , '''and''' keep systemd on the system then let me know how it goes, and what mods to make. I don't recall any one saying '''Don't''' and I believe it is worth trying, if only to make the process easier - plus it's probably inevitable at sometime soon. King Canute and tides/waves comes to mind.
 
 So, taking selected advice from http://without-systemd.org/wiki/index.php/Main_Page we then
-<pre>
-apt-get install sysvinit-core sysvinit-utils
-apt-get remove --purge --auto-remove systemd
-</pre>
-and reboot to make sure that all is well.
+ apt-get install sysvinit-core sysvinit-utils
 
-===Remove any surplus packages - mostly optional===
-We can remove the fake-hwclock as we have ntp running and we need the correct time for weewx to run properly. We are connected to the net aren't we? If not, you better look at installing a RTC module to be able to accurately track time. 
- apt-get purge fake-hwclock
+reboot so that sysV can take over the init duties, then...
 
-It's your choice but you may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages. It's your choice. To help with that decision (either now or later) run the following and look at the contents of the generated text file. That's what apt has installed on your system.
-<pre>
-dpkg --get-selections > ~/`date +%Y%m%d%H%M`-`hostname`-package-selections
-</pre>
+ apt-get remove --purge --auto-remove systemd
 
-I've removed the following and am happy with the result.
-<pre>
-apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common lxde-icon-theme\
- lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy libreoffice-core libreoffice-common\
- libreoffice-style-galaxy samba-common samba-libs squeak-plugins-scratch squeak-vm supercollider
-apt-get -f install
-apt-get autoremove
-</pre>
+and reboot, yet again, to make sure that all is well.
 
 ===install any extras===
 You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database/s. 
@@ -71,10 +75,29 @@ These are the ones I like to have around - your list could well be different.
  apt-get install mc lynx byobu bootlogd multitail gdisk vim-gtk stress-ng
 
 Optional, but if you want a simple means of sending mail to another machine - output of cron etc
- #apt-get install ssmtp # optional 
+ #apt-get install   # optional 
 
 and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''
- apt-get install iotop sysstat lsof 
+ apt-get install iotop sysstat lsof
+ 
+===Remove any surplus packages - mostly optional===
+We can remove the fake-hwclock as we have ntp running and we need the correct time for weewx to run properly. We are connected to the net aren't we? If not, you better look at installing a RTC module to be able to accurately track time. 
+ apt-get purge fake-hwclock
+
+It's your choice but you may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages. It's your choice. To help with that decision (either now or later) run the following and look at the contents of the generated text file. That's what apt has installed on your system.
+<pre>
+dpkg --get-selections > ~/`date +%Y%m%d%H%M`-`hostname`-package-selections
+</pre>
+
+I've removed the following and am happy with the result. A lot of these are not installed with the lite version but you'll work it out.
+<pre>
+apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common\
+lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy\
+libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common\
+samba-libs squeak-plugins-scratch squeak-vm supercollider
+#apt-get -f install # and that shouldn't be required.
+apt-get autoremove # but this will.
+</pre>
 
 ==install weewx==
 You could install weewx now, but it's far easier (that means:- less trouble) to wait until you have the system running smoothly in its read only state.
@@ -86,6 +109,22 @@ Pay attention to the fact that you will need to run apt-get after you think you'
 
  apt-get update
  apt-get -f install
+
+If you messed up (Lat and Long Co-ords?), or want to redo the configuration of weewx then you can run the following command again. 
+  dpkg-reconfigure weewx
+
+If you're running the lighttpd webserver as suggested above, you'll need to edit /etc/weewx/weewx.conf and change the webservers path by adding /html to the path in HTML_ROOT, as follows
+<pre>
+[...]
+[StdReport]
+
+    # Where the skins reside, relative to WEEWX_ROOT
+    SKIN_ROOT = /etc/weewx/skins
+
+    # Where the generated reports should go, relative to WEEWX_ROOT
+    HTML_ROOT = /var/www/html/weewx
+[...]
+</pre>
 
 This will install any required dependencies and it should now be running.
 
