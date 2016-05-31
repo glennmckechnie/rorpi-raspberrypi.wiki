@@ -133,7 +133,18 @@ Note:- Neither of those changes above will take affect until weewx is restarted.
  sudo /etc/init.d/weewx stop
  sudo /etc/init.d/weewx start
 
-That completes a read write, or standard installation of weewx, on a Raspberry Pi.
+That completes a read write, or standard installation of weewx, on a Raspberry Pi. You could stop there and have a working install, but you'd never know what you were missing out on...
+
+==Disk access of the read-write installation==
+[[https://github.com/glennmckechnie/rorpi-raspberrypi/blob/master/iotop-oaP-readwrite.png|iotop -oaP]]
+
+After a couple of hours running by the new install that was just completed above, iotop shows the disk usage as follows.
+*[jdb2/mmcblk0p2-]... shows the ext4 journal writing to our rw root partition 1608Kbytes
+*python /usr/bin/weewx... shows 6.84Mbytes written to disk - that would be the html files and the database combined.
+*rsyslogd... has written 348 Kbytes to disk in the form of logs
+*python /usr/bin/iotop -oaP has read 24 Kbytes from disk
+*ntp ... outr time daemon has written 4Kbytes to disk
+*kworker ... one of the kernel monitors
 
 ==Configuring as read only == 
 
