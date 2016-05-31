@@ -4,42 +4,50 @@
 I add .org to the end of the name, you'll probably work out your own method.
 
 The files listed here, at least those that will replace your existing ones, have the added extension of .rorpi. After you move your old, original files out of the way, you can rename these as per that original name; or better yet symlink that name to them and that way you'll know at a glance what files you changed, for example...
- ln -s checkroot-bootclean.sh.rorpi checkroot-bootclean.sh
+ ln -s lighttpd.conf.rorpi lighttpd.conf
 
 which shows...
 <pre>
-root@raspberrypi:/etc/init.d# ls -l checkroot-bootclean*
-lrwxrwxrwx 1 root root   28 May 31 14:42 checkroot-bootclean.sh -> checkroot-bootclean.sh.rorpi
--rwxr-xr-x 1 root root 1072 Apr  7  2015 checkroot-bootclean.sh.org
--rwxr-xr-x 1 root root 1201 May 24 22:02 checkroot-bootclean.sh.rorpi
+root@raspberrypi:/etc/lighttpd# ls -al lighttpd.conf*
+lrwxrwxrwx 1 root root   19 May 31 14:53 lighttpd.conf -> lighttpd.conf.rorpi
+-rw-r--r-- 1 root root 1044 Aug 18  2014 lighttpd.conf.org
+-rw-r--r-- 1 root root 1047 May 21 11:07 lighttpd.conf.rorpi
 </pre>
 
 Except, for your /boot partion. Symlinks aren't allowed on a FAT32 partition, so just copy it.
 
-To show the differences between the original (.org) and .rorpi files, you can used ''diff -u'', or ''vim -d'' or ???...
+To show the differences between the original (.org) and .rorpi files, you can used ''diff -u'', or ''vim -d'' or ??? whatever...
 <pre>
-root@raspberrypi:/etc/init.d# diff -u checkroot-bootclean.sh.org checkroot-bootclean.sh.rorpi
---- checkroot-bootclean.sh.org  2015-04-07 01:50:43.000000000 +1000
-+++ checkroot-bootclean.sh.rorpi        2016-05-24 22:02:42.000000000 +1000
-@@ -22,9 +22,10 @@
-        # of directories masked by mounts while the system was
-        # previously running, which would otherwise prevent them being
-        # cleaned.
-+       mount -o remount,rw,noatime / # needed for cmdline.txt ro entry
-        rm -f /tmp/.clean /run/.clean /run/lock/.clean
--
-        clean_all
-+       mount -o remount,ro,noatime / # needed for cmdline.txt ro entry
-        exit $?
-        ;;
-   restart|reload|force-reload)
+ read only : root@raspberrypi:/etc/lighttpd# diff -u lighttpd.conf.org lighttpd.conf.rorpi
+--- lighttpd.conf.org   2014-08-18 13:39:29.000000000 +1000
++++ lighttpd.conf.rorpi 2016-05-21 11:07:47.000000000 +1000
+@@ -7,7 +7,7 @@
+ )
+ 
+ server.document-root        = "/var/www/html"
+-server.upload-dirs          = ( "/var/cache/lighttpd/uploads" )
++#server.upload-dirs          = ( "/var/cache/lighttpd/uploads" )
+ server.errorlog             = "/var/log/lighttpd/error.log"
+ server.pid-file             = "/var/run/lighttpd.pid"
+ server.username             = "www-data"
+@@ -19,8 +19,8 @@
+ url.access-deny             = ( "~", ".inc" )
+ static-file.exclude-extensions = ( ".php", ".pl", ".fcgi" )
+ 
+-compress.cache-dir          = "/var/cache/lighttpd/compress/"
+-compress.filetype           = ( "application/javascript", "text/css", "text/html", "text/plain" )
++#compress.cache-dir          = "/var/cache/lighttpd/compress/"
++#compress.filetype           = ( "application/javascript", "text/css", "text/html", "text/plain" )
+ 
+ # default listening port for IPv6 falls back to the IPv4 port
+ include_shell "/usr/share/lighttpd/use-ipv6.pl " + server.port
 </pre>
 that shows the inclusion of the mount commands (+), and deletion a blank line! (-)
 
 ==Contents of file==
 The file...is yet to be uploaded
 
-Contents of ro-raspberrypi-master.zip files and directories essential for configuring this setup (a weewx system) as read-only.
+Contents of rorpi-raspberrypi-master.zip files and directories essential for configuring this setup (a weewx system) as read-only.
 
 <pre>
 ├── boot
@@ -97,37 +105,48 @@ Contents of ro-raspberrypi-master.zip files and directories essential for config
 
 </pre>
 === /boot ===
-*''cmdline.txt'' this now includes '''fastboot noswap ro''' to ensure we start in the right conditions. fatsboot skips any file system checks, noswap disables the swap (although we do can use one still), and ro forces read-only mode on boot up which forces further changes in a couple of init.d files, but also removes the need for ''/etc/init.d/voyage-util''. 
+*''cmdline.txt.rorpi'' this now includes '''fastboot noswap ro''' to ensure we start under the right conditions. fatsboot skips any file system checks, noswap disables the swap (although we can use one still), and ro forces read-only mode on boot up which forces further changes in a couple of init.d files, but also removes the need for ''/etc/init.d/voyage-util''. 
 
 
 === /etc ===
 
 *''motd.rorpi'' - rorpi artwork, version and link
-*''ntp.conf.rorpi'' - this is the default file but is included as a reminder that you can change the servers to local ones. it also has 2 lines commented out (for ip6 that were causing me bother)
-*''dphys-swapfile.rorpi'' - configuration file for the swap file - edit it to change the swap files location. If you use a USB drive as read-write then it would make sense to move this to there. The config file changes the swapfiles default location.
-*''fstab.rorpi'' - match this example to your file, then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the following line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre>
+*''ntp.conf.rorpi'' - this is the default file but is included as a reminder that you can change the servers to local ones. it also has 2 lines commented out (for ip6 that were causing bother.)
+*''dphys-swapfile.rorpi'' - configuration file for the swap file - edit it to change the swap files location. If you use a USB drive as read-write then it would make sense to move this to there. Wherever it is located, it will only be used when it is called by the remountrw command.
+*''fstab.rorpi'' - match this example to your file, the contents of which are...
+<pre>
+proc            /proc           proc    defaults             0       0
+tmpfs           /tmp            tmpfs   nosuid,nodev         0       0
+/dev/mmcblk0p1  /boot           vfat    defaults,ro          0       2
+/dev/mmcblk0p2  /               ext4    defaults,ro,noatime  0       1
+# a swapfile is not a swap partition, no line here
+#   use  dphys-swapfile swap[on|off]  for that
+</pre>
+
+then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the tmpfs line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre> to enable the critical (for us) writable filesystem.
 
 *'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the exisiting resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
 ==== /etc/defaults ====
 
 *''tmpfs''  - the essential configuration file for the tmpfs allocates memory size and default directories to be created under /tmp
-*''voyage-util'' - Configuration file for overclocking the pi. The default is set to ondemand - rpi-config can do the same thing
+*''voyage-util'' - A configuration file for overclocking the pi. The default is set to ondemand - raspi-config can do the same thing
 
 ==== /etc/init.d ====
-*''checkroot-bootclean.sh.rorpi'' edited to allow read-write access to clean the directories , needed because we now mount the system as ro at boot time, and don't use init.d/voyage-utils. Don't symlink this, just rename it to '''checkroot-bootclean.sh'''
+*''checkroot-bootclean.sh.rorpi'' edited to allow read-write access to clean the directories , needed because we now mount the system as read-only at boot time, and we don't use /etc/init.d/voyage-utils. Don't symlink this, just rename it to '''checkroot-bootclean.sh'''
 
 The following is an essential file that configures the tmpfs directories
-*''voyage-sync'' - the work horse syncs tmpfs directories back to the read-only media on shutdown and start up.
+*''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and start up.
 
 This is an init daemon file and needs to be configured by the system tools. Use the following commands to perform this 
-<pre>update-rc.d voyage-sync enable</pre>  update-rc.d should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place but if that complains with '''update-rc.d: error: no runlevel symlinks to modify, aborting!''' then run the following and it should shuffle and setup the symlinks as required. 
+<pre>update-rc.d voyage-sync enable</pre>  update-rc.d should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place but if that complains with '''update-rc.d: error: no runlevel symlinks to modify, aborting!''' then run the following and it should reshuffle and setup the symlinks as required. 
 <pre>insserv  -v voyage-sync</pre>
  
-While we possibly need the swapfile, we only want it to run when we decide, so we disable its automatice startup.
+While we possibly need the swapfile, we only want it to run when we decide, so we disable its automatic startup.
  update-rc.d  dphys-swapfile disable
 
 ==== /etc/lighttpd ====
 *''lighttpd.conf.rorpi'' - The configuration file for my choice of web server. If you haven't already then '''apt-get install lighttpd''' then copy the above version of lighttpd.conf and use it as the configuration file.
+You could also use nginx but the configuration of that is up to you, it will run on a read-root pi setup though.
 
 ==== /etc/resolv.conf ====
 *'''run -> /run/resolvconf''' - replace the existing run file with a symlink to ''/run/resolv.conf'' 
@@ -138,13 +157,13 @@ ln -sf /run/resolv.conf run
 
 ===/lib/voyage-utils===
 
-*''100-rpi'' - config for processor speed change (now called from ''/etc/init.d/voyage-sync'' )
+*''100-rpi'' - config for processor speed change (now called from ''/etc/init.d/voyage-sync'' ). Redundant for the Pi 3 as that model can't be overclocked. Currently set to "ondemand" (no overclocking)
 
 ===/ro===
 Any file that needs write access when the system is running, needs to be shifted into this directory so that it can be suitably placed.
 On startup these files are copied to /tmp and they are required to be symlinked from their original locations to their new ones. It's laborious and its tempting to write a script to do the symlinking, but they rarely need to be re-configured once done. If ntp is not working or dhcp is borked or resolving names won't work, then chances are the symlinks are missing or tangled, or something else is just plain foobar'd in this setup.
 
-Keep your wits about you, because this can get a little confusing. You need to delete the parent directories of anything moved here and recreate that deleted directory with a symlink pointing to its new location - in short it will have /tmp prepended to the path. The following covers the entries in /ro as listed above, providing the directories are empty! At the least it will give you the idea. 
+Keep your wits about you with this section, because it can all get a little bit confusing. You need to delete the parent directories of anything moved here and recreate that deleted directory with a symlink pointing to its new location under /tmp - in short it will have /tmp prepended to the path. The following covers the entries in /ro as listed above, providing the directories are empty! At the least it will give you an idea. You may have to fluff around with them?
 
 <pre>
  rmdir /var/cache/unbound && ln -sf /tmp/var/cache/unbound /var/cache/unbound
@@ -156,19 +175,19 @@ Keep your wits about you, because this can get a little confusing. You need to d
  rmdir /var/spool/rsyslog && ln -sf /tmp/var/spool/rsyslog /var/spool/rsyslog
  rmdir /var/www/html && ln -sf /tmp/var/www/html /var/www/html
 </pre>
-We don't need to preserve anything below the levels shown, they should be recreated when the system retsarts, or the daemon next writes to the new location. If the parent directories are there (eg /var/www/html) then the subdirectories and files will all be recreated (eg:/var/www/html/weewx/NOAA and etc)
+We don't need to preserve anything below the levels shown, they should be recreated when the system restarts, or the daemon next writes to the new location. If the parent directories are there (eg /var/www/html) then the subdirectories and files will all be recreated (eg:/var/www/html/weewx/NOAA and etc)
 If you add any of your own to /ro this action will need to be emulated for them.
 
 When this HowTo is completed and you reboot the system for the first time be aware that ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will obviously remain but these are generally just directory stubs.
  
-If you want to keep any contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere (see voyage-util and notes on $SYNCDIRS )
+If you want to keep any contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere (see voyage-util and its notes on $SYNCDIRS )
 
 ====/home/pi/====
 This is a stub for the addition of any small files that need write access (such as .byobu)
 
 '''Don't''' move your whole home directory here, remember that memory is precious.
 
-If you want your whole ~/ directory tree writeable, or if you want to try running your X Desktop then move all this to its own USBdrive and mount it there as a writeable directory. It will be less grief in the end and the only thing that should fall over then is your home directory, not the OS.
+If you want your whole ~/ directory tree writeable, or if you want to try running your X Desktop! then move all this to its own USBdrive and mount it there as a writeable directory. It will be less grief in the end and the only thing that should fall over then is your home directory, not the OS.
 
 ====/root====
 *''.bash_logout.rorpi'' append this to your existing ''~/.bash_logout''file or if there is none, use it to create a new one. It remounts the drive as read-only each time you logout, or at least it attempts to. I find it useful and it minimizes the risk you'll walk away leaving the system in read-write mode.
@@ -176,11 +195,8 @@ If you want your whole ~/ directory tree writeable, or if you want to try runnin
 also append it to the skeleton files in /etc/skel for any new users.
  cat .bash_logout.rorpi >> /etc/skel/.bash_logout
 *''.bashrc-append.rorpi'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time display of the status of the / file system - eg
-<pre>
-READ WRITE : xterm root@rorpi:/etc
-or
-read only : xterm root@rorpi:/etc
-</pre>
+[[https://github.com/glennmckechnie/rorpi-raspberrypi/blob/master/rero-rerw-bashrc.png|modified bash prompt]]
+
 The same applies here, copy it, source it, or append it and ditto for ''/etc/skel''
 
  cat .bashrc-append.rorpi >> ~/.bashrc
@@ -200,7 +216,7 @@ The following directories need to be created so that the daemons can write their
 </pre>
 
 ====/var/spool====
-The following directories also need to be created so that the daemons can write their occasional status file and remain happy. Again, Remember the symlinks to be created, as per above.
+The following directories also need to be created so that these daemons can also write their occasional status file and remain equally happy. Again, Remember the symlinks to be created, as per above.
 <pre>
 /var/spool/cron/crontabs
 /var/spool/rsyslog
@@ -214,7 +230,7 @@ An empty directory required for the weewx webserver when it is hosted locally. T
 *''fastreboot'' - script for fast reboot (no sync to hard drive - files in memory are always lost!)
 *''remountro'' - script to mount / as read-only (/boot also included, swap file turned off)
 *''remountrw'' - script to mount / as read-write (/boot also included, swap file turned on)
-*''remove.docs'' - script to remove excess baggage from / - READ first and understand what it does. Use only if really needed
+*''remove.docs'' - script to remove excess baggage from / - READ it first and understand what it does. Use only if really needed
 *'''rero -> remountro''' - convenience symlink, also aliased in your ~/.bashrc files
 *'''rerw -> remountrw''' - convenience symlink, also aliased in your ~/.bashrc files optional, create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
 <pre>
