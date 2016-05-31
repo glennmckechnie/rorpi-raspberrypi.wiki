@@ -4,8 +4,7 @@ Not everything will go smoothly. These notes should offer solutions for the most
 
 ===Log files are your friend===
 I'd suggest sticking to the standard logging daemon that comes installed with your distribution - rsyslog for Raspbian, at least for the start.
-I'd also suggest adding bootlogd <pre>apt-get install bootlogd</pre>for use in the early setup stages as it will catch some messages that are lost when the system switches from dmesg to the ''/var/log files''. 
-In particular it should save any ''/etc/init.d/voyage-sync'' 's messages to file and may help with possible issues there.
+I'd also suggest adding bootlogd <pre>apt-get install bootlogd</pre>for use in the early setup stages as it will catch some messages that are lost when the system switches from dmesg to the ''/var/log files''. In this case ''/var/log/boot'' will be created where it should save any ''/etc/init.d/voyage-sync'' 's messages to file and may help with possible issues associated with that startup script.
 Either way - keep an active eye on your log files - particularly ''/var/log/syslog'' for any clues to software that aren't playing well with your read/only setup
 
 ====busybox-syslogd====
@@ -15,11 +14,11 @@ If you do change to it, then make sure you know how to use it effectively, espec
 
 ===mount is busy===
 
-If you don't see this message at least once during your setup, you're doing something wrong! Or you're very very lucky!
+If you don't see this message at least once during your setup and settling in period, you're doing something wrong! Or you're very very lucky!
 
-This will be the systems reply when you are in read/write mode and want to drop back to read/only, and the system is (for whatever reason) using the drive partition.
+This will be the systems reply when you are in read-write mode and want to drop back to read-only, and the system is (for whatever reason) using the drive partition.
 
-Most often this will happen after you've done an '''apt-get upgrade'''. It will also occur when you're setting up a new application to run from read/only and it has started using the drive partition already. It has a file open, or had a file open and the system is holding on to it - it may even be a dead file, zombie process or something quite simple, if you could only find and deal with it.
+Most often this will happen after you've done an '''apt-get upgrade'''. It will also occur when you're setting up a new application to run from read-only and it has started using the drive partition already. It has a file open, or had a file open and the system is holding on to it - it may even be a dead file, zombie process or something quite simple, if you could only find and deal with it.
 
 ====To find, or list open files====
 
@@ -35,13 +34,13 @@ Failing all that, reboot.
 
 ===tmpfs and its configuration===
 
-I'm still learning the ins and outs of tmpfs, it would pay for you to do that as well. Our new read/only system relies heavily on its optimal performance.
+I'm still learning the ins and outs of tmpfs, it would pay for you to do that as well. Our new read-only system relies heavily on its optimal performance.
 
-It has a config file - etc/default/tmpfs - and that is worth paying close attention to; what is in there, and how it allocates resources.
+It has a config file - ''/etc/default/tmpfs// - and that is worth paying close attention to; what is in there, and how it allocates resources.
 <pre>man tmpfs</pre>
 The default is to define seperate directories for ''/run/lock'' and ''/run/shm''. I've decided that, for my system, they can exist within the directory ''/run'' , and with a fixed size - '''RUN_SIZE=5242880''' rather than the suggested 9478800 it had before. I haven't noticed excessive growth and it seems to be more than adequate so far.
 
-Have a look at your usage requirements using <pre>df -h</pre> and see what you are actually using, and decide what you may need in the future. Knowing your system requirements and your expectations you should then be able to adjust - tune - the options accordingly.
+Have a look at your usage requirements using <pre>df -h</pre> and see what space you are actually using, and decide what you may need in the future. Knowing your system requirements and your expectations you should then be able to adjust - tune - the options accordingly.
 
 I've also limited the overall size of '''TMPFS_SIZE''' from 50% to 40%, which has enabled '''apt-get''' to run without using a swap file. That alone is a plus.
 
@@ -52,9 +51,9 @@ It will then become harder and somewhat confusing to manage them all effectively
 *The same applies for the ''/ro'' directories contents. Those directories, files, and to a lesser degree the directory stubs within that area should be limited, by you, to have a minimal footprint. There are fewer boundary checks for these so the risk of a runaway is possibly greater.
 
 My understanding of the difference between the 2 systems - ''/ro'' and $SYNC_DIRS - is that with ''/ro'' contents they are treated as individual files and their alloted space is the whole of the /tmp directories allocation.
-With the sync directories ($SYNC_DIR) that are called manipulated by ''/etc/init.d/voyage-sync'' each directory is given a proportionate amount of space. Put simply and as a rough example only , 1 directory gets X% of tmpfs, 5 directories get 1/5th. 
+With the sync directories ($SYNC_DIR), that are called and manipulated by ''/etc/init.d/voyage-sync'', each directory is given a proportionate amount of space. Put simply and as a rough example only , 1 directory gets X% of tmpfs, 5 directories get 1/5th of X%. 
 
-Anyway, ( again :-) It's your system, and your choices. But choose wisely.
+Anyway, ( again :-) It's your system, and your choices. Just choose wisely.
 
 === Other useful commands ===
 <pre>
