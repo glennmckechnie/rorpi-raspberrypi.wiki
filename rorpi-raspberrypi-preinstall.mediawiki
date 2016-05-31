@@ -47,14 +47,16 @@ and reboot to make sure that all is well.
 We can remove the fake-hwclock as we have ntp running and we need the correct time for weewx to run properly. We are connected to the net aren't we? If not, you better look at installing a RTC module to be able to accurately track time. 
  apt-get purge fake-hwclock
 
-It's your choice but you may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages. It's your choice. To help with that decision (either now or later) run the following and look at the generated text file. That's what you have installed.
+It's your choice but you may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages. It's your choice. To help with that decision (either now or later) run the following and look at the contents of the generated text file. That's what apt has installed on your system.
 <pre>
 dpkg --get-selections > ~/`date +%Y%m%d%H%M`-`hostname`-package-selections
 </pre>
 
 I've removed the following and am happy with the result.
 <pre>
-apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common samba-libs squeak-plugins-scratch squeak-vm supercollider
+apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common lxde-icon-theme\
+ lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy libreoffice-core libreoffice-common\
+ libreoffice-style-galaxy samba-common samba-libs squeak-plugins-scratch squeak-vm supercollider
 apt-get -f install
 apt-get autoremove
 </pre>
@@ -66,11 +68,10 @@ apt-get install lighttpd sqlite3
 </pre>
 
 These are the ones I like to have around - your list could well be different.
+ apt-get install mc lynx byobu bootlogd multitail gdisk vim-gtk stress-ng
 
-<pre>
-apt-get install mc lynx byobu bootlogd multitail gdisk vim-gtk stress-ng
-#apt-get install exim4-daemon-light ???? optional
-</pre>
+Optional, but if you want a simple means of sending mail to another machine - output of cron etc
+ #apt-get install ssmtp # optional 
 
 and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''
  apt-get install iotop sysstat lsof 
