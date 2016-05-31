@@ -67,9 +67,10 @@ reboot so that sysV can take over the init duties, then...
 and reboot, yet again, to make sure that all is well.
 
 ===Install any extras===
-You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database/s. 
+You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database/s. Jessie lite doesn't include rsync, so you will need to include it for bothe weewx and the read only (voyage-sync).
+ scripts.
 <pre>
-apt-get install lighttpd sqlite3
+apt-get install lighttpd sqlite3 rsync
 </pre>
 
 These are the ones I like to have around - your list could well be different.
