@@ -42,7 +42,7 @@ To show the differences between the original (.org) and .rorpi files, you can us
  # default listening port for IPv6 falls back to the IPv4 port
  include_shell "/usr/share/lighttpd/use-ipv6.pl " + server.port
 </pre>
-that shows the inclusion of the mount commands (+), and deletion a blank line! (-)
+that shows a couple of lines have been commented out (+#). We aren't uploading and this saves us setting them up as writable locations! Less work == good work!
 
 ==Contents of file==
 The file...is yet to be uploaded
