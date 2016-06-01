@@ -194,8 +194,8 @@ If you want your whole ~/ directory tree writeable, or if you want to try runnin
  cat .bash_logout.rorpi >> ~/.bash_logout
 also append it to the skeleton files in /etc/skel for any new users.
  cat .bash_logout.rorpi >> /etc/skel/.bash_logout
-*''.bashrc-append.rorpi'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time display of the status of the / file system - eg
-[[https://github.com/glennmckechnie/rorpi-raspberrypi/blob/master/rero-rerw-bashrc.png|modified bash prompt]]
+*''.bashrc-append.rorpi'' add this to your ~/.bashrc file for useful aliases, and for a coloured, real time display of the status of the / file system. We're going to a lot of effort to make the filesystem read-only, it helps to know when we step out into read-write territory and this gives a constant reminder.  - eg:-
+[[https://github.com/glennmckechnie/rorpi-wiki/blob/master/rero-rerw-bashrc.png|modified bash prompt]]
 
 The same applies here, copy it, source it, or append it and ditto for ''/etc/skel''
 
