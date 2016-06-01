@@ -135,19 +135,24 @@ Note:- Neither of those changes above will take affect until weewx is restarted.
 
 That completes a read write, or standard installation of weewx, on a Raspberry Pi. You could stop there and have a working install, but you'd never know what you were missing out on...
 
-==Disk access for the finished read-write installation==
-[[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readwrite.png|iotop -oaP]]
-
+==Disk access==
+===For the finished read-write installation===
 After a couple of hours running by the new install that was just completed above, iotop shows the disk usage as follows.
+[[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readwrite.png|iotop -oaP]]
 *[jdb2/mmcblk0p2-]... shows the system writing to the ext4 journal on our read-write / root partition, 1608Kbytes in total
 *python /usr/bin/weewx... shows 6.84Mbytes written to disk - that would be the html files and the database combined, a far smaller amount has been read - skin.conf and template files plus ???
 *rsyslogd... has written 348 Kbytes to disk in the form of logs
 *python /usr/bin/iotop -oaP has read 24 Kbytes from disk
 *ntp ... outr time daemon has written 4Kbytes to disk
 
-==Configuring as read only == 
+=== For the finished read-only installation===
+If you need convincing about the disk usage of the read-only setup that follows, then the following image shows the same weewx installation as above but after 9+ hours running as read-only.
+[[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readonly-9hrs.png|iotop -oaP]]
+* No writes, 2 reads. The first is from iotop itself, the second from the ntp time daemon. Other than that - nothing, not even a journal update. I think we've met our target.
 
-The next step is to perform the actual read-only root installation and that is described at [[rorpi-raspberrypi-structure]].
+==Configuring as read-only == 
+
+The final step is to perform the actual read-only root installation and that is described at [[rorpi-raspberrypi-read-only]].
 
 
 
