@@ -137,10 +137,9 @@ then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriat
 The following is an essential file that configures the tmpfs directories
 *''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and start up.
 
-This is an init daemon file and needs to be configured by the system tools. Use the following commands to perform this 
-<pre>update-rc.d voyage-sync enable</pre>  update-rc.d should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place but if that complains with '''update-rc.d: error: no runlevel symlinks to modify, aborting!''' then run the following and it should reshuffle and setup the symlinks as required. 
-<pre>insserv  -v voyage-sync</pre>
- 
+This is an init daemon file and needs to be configured by the system tools. Use the following command to perform this 
+<pre>update-rc.d voyage-sync defaults</pre>  which should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place. 
+
 While we possibly need the swapfile, we only want it to run when we decide, so we disable its automatic startup.
  update-rc.d  dphys-swapfile disable
 
@@ -231,8 +230,8 @@ An empty directory required for the weewx webserver when it is hosted locally. T
 *''remountro'' - script to mount / as read-only (/boot also included, swap file turned off)
 *''remountrw'' - script to mount / as read-write (/boot also included, swap file turned on)
 *''remove.docs'' - script to remove excess baggage from / - READ it first and understand what it does. Use only if really needed
-*'''rero -> remountro''' - convenience symlink, also aliased in your ~/.bashrc files
-*'''rerw -> remountrw''' - convenience symlink, also aliased in your ~/.bashrc files optional, create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
+*'''rero -> remountro''' - convenience symlink, also aliased in your ~/.bashrc files so this and the next are optional
+*'''rerw -> remountrw''' - convenience symlink. If you want them, then create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
 <pre>
 cd  /usr/local/sbin
 ln remountro rero
@@ -242,7 +241,8 @@ ln remountrw rerw
 ==Completion - check weewx==
 Once all the above is in place on the system, it should ''reboot'' and start up without any issues - Hah!
 
-No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place, and that shouldn't require too much work, then go back and finish the [https://github.com/glennmckechnie/ro-raspberrypi/wiki/rorpi-raspberrypi-preinstall#install_weewx installation of weewx]
+No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place, and that shouldn't require too much work, then go back and finish the 
+[https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/rorpi-raspberrypi-preinstall#Install_weewx installation of weewx]
 If you already installed weewx, then start it up again and check the logs for errors.
 
 *Manually check that the database exists in its new location of ''/tmp/var/lib/weewx'' and that the exact same database can be seen under ''/var/lib/weewx'' - they both point to the same location. 
@@ -257,12 +257,12 @@ To configure weewx (or anything else from now on) you'll be making ample use of 
 If you're finding that requires a lot of fiddling, then work out how to move that config file over to a writable portion some-where else, symlink it back to where it came from - so that the move is transparent to weewx or whatever - and then work out how to preserve the contents between reboots (if you use /ro  then copy it back there once you're happy with your changes.)
 
 ===Remember===
-Repeating, as its important...
+Repeating, as it is important...
 *That while the ''/ro'' directory is preserved between reboots, its contents, which are copied to memory aren't. /ro's contents are stubs or templates that are copied to memory so that the OS can change them. Those changes will disappear on reboot which for the most part won't matter. However, if you include a file that you want to keep the changes to, then you MUST explicitly copy those changes back to /ro, ie:- make a "new" stub/template with your changes included.
-*That the $SYNC_DIRS, as configured by voyage-sync, are preserved between reboots. 
-*That backups are, of course, your responsibility
+*That the $SYNC_DIRS, as configured by voyage-sync, are preserved between reboots. That could be a very long time to leave important data in memory, but on the other hand, it's a lot of writes to disk that won't have happened.
+*That backups are, of course, your responsibility.
 *That you can use any combination of writeable or read-only that suits you. We've locked up the SDcard. Extra USBdrives or USBsticks are a solution if you have the free slots.
-*Then there is the network available, where you can push files to other machines.
+*And there is the network available, where you can push files to other machines.
 
 
 ==What's left to do==
