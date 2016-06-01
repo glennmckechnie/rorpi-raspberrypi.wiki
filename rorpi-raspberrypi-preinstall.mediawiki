@@ -152,7 +152,7 @@ If you need convincing about the disk usage of the read-only setup that follows,
 
 ==Configuring as read-only == 
 
-The final step is to perform the actual read-only root installation and that is described at [[rorpi-raspberrypi-read-only]].
+The final step is to perform the actual read-only root installation and that is described at [[rorpi-raspberrypi-readonly]].
 
 
 
