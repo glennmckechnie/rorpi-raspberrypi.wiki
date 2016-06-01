@@ -4,7 +4,7 @@ If you don't like it or can't get it working to your satisfaction then do the fo
 *Edit ''/boot/cmdline.txt'' and remove the additions.
 *Edit ''/etc/fstab'' and replace any references to '''ro''' with '''rw'''
 *Disable ''/etc/init.d/voyage-sync'' so that it doesn't start on bootup, or ever.
-*Edit ''fake-hwclock'' and ''checkroot-bootclean.sh'' and remove the line that remounts the root filesystem as rw or ro
+*Edit ''checkroot-bootclean.sh'' and remove the lines that remount the root filesystem as rw or ro
 *Move anything in /ro back to its original locations.
 
 Keep an eye on the logs and remedy any complaints (probably non-existent files under ''/tmp''?)
