@@ -137,7 +137,7 @@ That completes a read write, or standard installation of weewx, on a Raspberry P
 
 ==Disk access==
 ===For the finished read-write installation===
-After a couple of hours running by the new install that was just completed above, iotop shows the disk usage as follows.
+After a couple of hours running by the new install, that was just completed above, iotop shows the disk usage as follows.
 [[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readwrite.png|iotop -oaP]]
 *[jdb2/mmcblk0p2-]... shows the system writing to the ext4 journal on our read-write / root partition, 1608Kbytes in total
 *python /usr/bin/weewx... shows 6.84Mbytes written to disk - that would be the html files and the database combined, a far smaller amount has been read - skin.conf and template files plus ???
@@ -146,7 +146,7 @@ After a couple of hours running by the new install that was just completed above
 *ntp ... outr time daemon has written 4Kbytes to disk
 
 === For the finished read-only installation===
-If you need convincing about the disk usage of the read-only setup that follows, then the following image shows the same weewx installation as above but after 9+ hours running as read-only.
+If you need convincing about the disk usage of the read-only setup that is the next step, then the following image shows the same weewx installation, as above, but after 9+ hours running as read-only.
 [[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readonly-9hrs.png|iotop -oaP]]
 * No writes, 2 reads. The first is from iotop itself, the second from the ntp time daemon. Other than that - nothing, not even a journal update. I think we've met our target.
 
