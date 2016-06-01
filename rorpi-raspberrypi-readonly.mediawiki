@@ -129,13 +129,13 @@ then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriat
 ==== /etc/defaults ====
 
 *''tmpfs''  - the essential config file for the tmpfs. It allocates memory size and default directories to be created under /tmp
-*''voyage-util'' - A config file for overclocking the pi. The default is set to ondemand - raspi-config can do the same thing
+*''voyage-util'' - This is the main configuration file for setting up the pi with writeable directories. Read and understand how it works if you want to re-purpose the finished rorpi install for another application. 
 
 ==== /etc/init.d ====
 *''checkroot-bootclean.sh.rorpi'' edited to allow read-write access to clean the directories. Edits needed because we now mount the system as read-only at boot time, and we don't use /etc/init.d/voyage-utils anymore. Don't symlink this, just rename it to '''checkroot-bootclean.sh'''
 
 The following is an essential file that configures the tmpfs directories
-*''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and transfers them to the tmpfs area on start up.
+*''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and transfers them to the tmpfs area on start up. Its config file is at ''/etc/defaults/voyage-util'' as outlined above.
 
 This is an init daemon file and needs to be configured by the system tools. Use the following command to perform this 
 <pre>update-rc.d voyage-sync defaults</pre>  which should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place. 
@@ -156,7 +156,7 @@ ln -sf /run/resolv.conf run
 
 ===/lib/voyage-utils===
 
-*''100-rpi'' - config for processor speed change (now called from ''/etc/init.d/voyage-sync'' ). Redundant for the Pi 3 as that model can't be overclocked. Currently it sets the pi 2 B to "ondemand" (no overclocking)
+*''100-rpi'' - config file for overclocking the pi (now called from ''/etc/init.d/voyage-sync'' ). Redundant for the Pi 3 as that model can't be overclocked. Currently it sets the pi 2 B to "ondemand" (no overclocking) and it's probably redundant here too as you can run '''raspi-config''' once to do the same thing.
 
 ===/ro===
 Any file that needs write access when the system is running, needs to be shifted into this directory so that it can be suitably placed at boot time.
