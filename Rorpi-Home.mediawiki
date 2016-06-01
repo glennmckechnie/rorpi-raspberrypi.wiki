@@ -118,7 +118,7 @@ Split into two pages, do them both,and in order
 That will be the next page then [[rorpi-raspberrypi-preinstall]]
 
 ===Installation===
-The actual read root installation description is at [[rorpi-raspberrypi-structure]].
+The actual read root installation description is at [[rorpi-raspberrypi-readonly]].
 
 == Any tips? ==
 
