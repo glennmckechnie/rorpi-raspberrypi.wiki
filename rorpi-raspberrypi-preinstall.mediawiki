@@ -97,14 +97,16 @@ apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common\
 lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy\
 libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common\
 samba-libs squeak-plugins-scratch squeak-vm supercollider
+
 apt-get -f install # while that shouldn't be required.
+
 apt-get autoremove # this will.
 </pre>
 
 ==Install weewx==
 You can install weewx now and that will give you a standard install. There's no read-only setup done yet, that is the next step, so you'll be writing directly to the SDCard. But you will have a working weewx installation at the end of this section.
 
-The lighttpd webserver should be configured already,the database location will be generated upon install of weewx. These will be seamlessly moved to memory, or /tmp when we do the read-only setup later. The database location may require extra thought - but more on that later.
+The lighttpd webserver should be configured already, the database location will be generated upon the installation of weewx. These locations will be seamlessly moved to memory, or /tmp when we do the read-only setup later. The database location may require extra thought - but more on that later.
 
 Follow the instructions at http://www.weewx.com/docs/debian.htm to install the weewx package.
 Pay attention to the fact that you will probably need to run apt-get again, after you think you've installed it.
@@ -132,7 +134,7 @@ Note:- Neither of those changes above will take affect until weewx is restarted.
  sudo /etc/init.d/weewx stop
  sudo /etc/init.d/weewx start
 
-You will find excellent weewx [[http://www.weewx.com/docs.html|weewx documentation]] at the main site http://www.weewx.com/ Visit and get yourself thoroughly familiar with all it can do.. There is also a [[https://github.com/weewx/weewx/wiki|wiki]] and finally [[http://www.weewx.com/support.html|support]] for the tough questions.
+You will find excellent [http://www.weewx.com/docs.html weewx documentation] at the main weewx site http://www.weewx.com/ Visit the site and get yourself thoroughly familiar with all it can and can't do. There is also a [https://github.com/weewx/weewx/wiki wiki] where there is a page of general notes on a Pi installation. Finally some online [http://www.weewx.com/support.html support] for the tough, but well phrased, questions. (include your configs and logs!)
 
 That completes a read write, or standard installation of weewx, on a Raspberry Pi. You could stop there and have a working install, but you'd never know what you were missing out on...
 
