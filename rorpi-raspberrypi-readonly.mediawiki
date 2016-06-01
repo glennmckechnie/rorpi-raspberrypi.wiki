@@ -14,7 +14,7 @@ lrwxrwxrwx 1 root root   19 May 31 14:53 lighttpd.conf -> lighttpd.conf.rorpi
 -rw-r--r-- 1 root root 1047 May 21 11:07 lighttpd.conf.rorpi
 </pre>
 
-Except, for your /boot partion. Symlinks aren't allowed on a FAT32 partition, so just copy it.
+Except, for your /boot partion. Symlinks aren't allowed on a FAT32 partition, so just rename that file accordingly.
 
 To show the differences between the original (.org) and .rorpi files, you can used ''diff -u'', or ''vim -d'' or ??? whatever...
 <pre>
@@ -113,7 +113,7 @@ Contents of rorpi-raspberrypi-master.zip files and directories essential for con
 *''motd.rorpi'' - rorpi artwork, version and link
 *''ntp.conf.rorpi'' - this is the default file but is included as a reminder that you can change the servers to local ones. it also has 2 lines commented out (for ip6 that were causing bother.)
 *''dphys-swapfile.rorpi'' - config file for the swap file - edit it to change the swap files location. If you use a USB drive as read-write then it would make sense to move this to there. Wherever it is located, it will only be used when it is called by the remountrw command.
-*''fstab.rorpi'' - match this example to your file, the contents of which are...
+*''fstab.rorpi'' - match this example to your file, the contents of this one are...
 <pre>
 proc            /proc           proc    defaults             0       0
 tmpfs           /tmp            tmpfs   nosuid,nodev         0       0
@@ -123,29 +123,30 @@ tmpfs           /tmp            tmpfs   nosuid,nodev         0       0
 #   use  dphys-swapfile swap[on|off]  for that
 </pre>
 
-then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. (This helps to obsolete the ''/etc/init.d/voyage-util'' script) Also add the tmpfs line.<pre>tmpfs           /tmp            tmpfs   nosuid,nodev         0       0</pre> to enable the critical (for us) writable filesystem.
+then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriate. Also add the tmpfs line to enable the critical (for us) writable filesystem.
+ tmpfs           /tmp            tmpfs   nosuid,nodev         0       0
 
-*'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the exisiting resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
+*'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the existing resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
 ==== /etc/defaults ====
 
 *''tmpfs''  - the essential config file for the tmpfs. It allocates memory size and default directories to be created under /tmp
 *''voyage-util'' - This is the main configuration file for setting up the pi with writeable directories. Read and understand how it works if you want to re-purpose the finished rorpi install for another application. 
 
 ==== /etc/init.d ====
-*''checkroot-bootclean.sh.rorpi'' edited to allow read-write access to clean the directories. Edits needed because we now mount the system as read-only at boot time, and we don't use /etc/init.d/voyage-utils anymore. Don't symlink this, just rename it to '''checkroot-bootclean.sh'''
+*''checkroot-bootclean.sh.rorpi'' edited to allow read-write access to clean the directories. Edits needed because we now mount the system as read-only at boot time. Don't symlink this, just rename it to '''checkroot-bootclean.sh'''
 
-The following is an essential file that configures the tmpfs directories
+The following is <u>the</u> essential init script that configures the tmpfs directories.
 *''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and transfers them to the tmpfs area on start up. Its config file is at ''/etc/defaults/voyage-util'' as outlined above.
 
-This is an init daemon file and needs to be configured by the system tools. Use the following command to perform this 
+This is an init script file and needs to be configured by the system start-up tools. Use the following command to perform this 
 <pre>update-rc.d voyage-sync defaults</pre>  which should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place. 
 
 While we possibly need the swapfile, we only want it to run when we decide, so we disable its automatic startup.
  update-rc.d  dphys-swapfile disable
 
 ==== /etc/lighttpd ====
-*''lighttpd.conf.rorpi'' - The configuration file for one choice of web server. If you haven't already then '''apt-get install lighttpd''' then copy the above version of lighttpd.conf and use it as the configuration file.
-You could also use nginx but the configuration of that is up to you, it will run on a read-root pi setup though as Voyage Mubox uses it.
+*''lighttpd.conf.rorpi'' - The configuration file for our choice of web server. If you haven't already, '''apt-get install lighttpd''' and then copy the above version of lighttpd.conf over and use it as the configuration file.
+(You could also use nginx as the webserver but the configuration of that is entirely up to you, it will run on a read-root pi setup though as Voyage Mubox uses it.)
 
 ==== /etc/resolv.conf ====
 *'''run -> /run/resolvconf''' - replace the existing run file with a symlink to ''/run/resolv.conf'' 
@@ -160,9 +161,9 @@ ln -sf /run/resolv.conf run
 
 ===/ro===
 Any file that needs write access when the system is running, needs to be shifted into this directory so that it can be suitably placed at boot time.
-On startup these files are copied to /tmp and they are required to be symlinked from their original locations to their new ones. It's laborious and its tempting to write a script to do the symlinking, but that only needs doing once. If ntp is not working or dhcp is borked or resolving names won't work, then chances are the symlinks are missing or tangled, or something else is just plain foobar'd in this setup. Check your work.
+On startup these files are copied to /tmp and they are required to be symlinked from their original locations to their new ones. It's laborious and its tempting to write a script to do the symlinking, but that only needs doing once, so...here we are
 
-Keep your wits about you with this section, because it can all get a little bit confusing. You need to delete the parent directories of anything copied here, then recreate that deleted directory as a symlink pointing to its new location under /tmp - in short it will have /tmp prepended to the path. The following covers the entries in /ro as listed above, providing the directories are empty! At the least it should give you a better idea of what is intended.
+Keep your wits about you with this section, because it can all get a little bit confusing. You need to delete the parent directories of anything copied here, then recreate that deleted directory as a symlink pointing to its new location under /tmp - in short it will have /tmp prepended to the path. The following covers the entries in /ro as listed above, and repeated below. At the least it should give you another view of what is intended.
 
 <pre>
  rmdir /var/cache/unbound && ln -sf /tmp/var/cache/unbound /var/cache/unbound
@@ -174,22 +175,28 @@ Keep your wits about you with this section, because it can all get a little bit 
  rmdir /var/spool/rsyslog && ln -sf /tmp/var/spool/rsyslog /var/spool/rsyslog
  rmdir /var/www/html && ln -sf /tmp/var/www/html /var/www/html
 </pre>
+Check your work.
+ 
 We don't need to preserve anything below the levels shown, any lower levels should be recreated when the system restarts, or the daemon next writes to the new location. If the parent directories are there (eg /var/www/html) then the subdirectories and files will all be recreated (eg:/var/www/html/weewx/NOAA ...)
 If you add any of your own locations to /ro this action will need to be emulated for them.
 
-When this HowTo is completed and you reboot the system for the first time be aware that ANY FILE that is created after these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will obviously remain but these are generally just directory stubs.
+When this HowTo is completed and you reboot the system for the first time be aware that ANY FILE that is created <u>after</u> these directory stubs are copied to /tmp will be lost forever, any changes to copied files will also be ignored. The /ro original will obviously remain but these are generally just directory stubs. This doesn't matter for these system files, but if you add your own files then the housekeeping duties become yours to perform.
+
+Also, after that first reboot, you may find ntp is not working or dhcp is borked or perhaps resolving names won't work, then the chances are these symlinks are missing or tangled, or something else is just plain foobar'd in your setup (notice how it's yours now :) 
+So, check your work, again. 
+Each of those symlinks should point to their replacements, and it should exist. If not then something is seriously wrong and needs to be fixed.
  
-If you want to keep any contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere.
+If you want to keep any of the contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere.
 
 ====/home/pi/====
-This is a stub for the addition of any small files that need write access (such as .byobu)
+This is a stub for the addition of any small files that need write access (such as the .byobu config file) You only need to symlink those individual files, or directories that you move.
 
 '''Don't''' move your whole home directory here, remember that memory is precious.
 
-If you want your whole ~/ directory tree writeable, or if you want to try running your X Desktop! then move all this to its own USBdrive and mount it there as a writeable directory. It will be less grief in the end and the only thing that should fall over then is your home directory, not the OS.
+If you want your whole ~/ directory tree writeable, or if you want to try running your X Desktop! then move all that to its own USBdrive and mount it there as a writeable directory. It will be less grief in the end and the only thing that should fall over then is your home directory, not the OS.
 
 ====/root====
-*''.bash_logout.rorpi'' append this to your existing ''~/.bash_logout''file or if there is none, use it to create a new one. It remounts the drive as read-only each time you logout, or at least it attempts to. I find it useful and it minimizes the risk you'll walk away leaving the system in read-write mode.
+*''.bash_logout.rorpi'' append this to your existing ''~/.bash_logout''file or if there is none, use it to create a new one. It remounts the drive as read-only each time you logout, or at least it attempts to do so. I find that action useful and it minimizes the risk you'll walk away leaving the system in read-write mode.
  cat .bash_logout.rorpi >> ~/.bash_logout
 also append it to the skeleton files in /etc/skel for any new users.
  cat .bash_logout.rorpi >> /etc/skel/.bash_logout
@@ -203,6 +210,8 @@ The same applies here, copy it, source it, or append it and ditto for ''/etc/ske
 
 or copy the file to your home directory and source it by...
  echo ". ~/.bashrc-append.rorpi" >> ~/.bashrc
+
+You can do the same for the pi user too, just edit it and sprinkle around a few sudo's where needed.
 
 ====/var/lib====
 The following directories need to be created so that the daemons can write their occasional status file and remain happy. Remember the symlinks to be created, as per above.
