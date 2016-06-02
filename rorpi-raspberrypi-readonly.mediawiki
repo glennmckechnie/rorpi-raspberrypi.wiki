@@ -176,7 +176,7 @@ Keep your wits about you with this section, because it can all get a little bit 
  rmdir /var/www/html && ln -sf /tmp/var/www/html /var/www/html
 </pre>
 Check your work.
- 
+
 We don't need to preserve anything below the levels shown, any lower levels should be recreated when the system restarts, or the daemon next writes to the new location. If the parent directories are there (eg /var/www/html) then the subdirectories and files will all be recreated (eg:/var/www/html/weewx/NOAA ...)
 If you add any of your own locations to /ro this action will need to be emulated for them.
 
@@ -185,7 +185,7 @@ When this HowTo is completed and you reboot the system for the first time be awa
 Also, after that first reboot, you may find ntp is not working or dhcp is borked or perhaps resolving names won't work, then the chances are these symlinks are missing or tangled, or something else is just plain foobar'd in your setup (notice how it's yours now :) 
 So, check your work, again. 
 Each of those symlinks should point to their replacements, and it should exist. If not then something is seriously wrong and needs to be fixed.
- 
+
 If you want to keep any of the contents of these directories, or file changes once the system is up and running, you'll need to duplicate them elsewhere.
 
 ====/home/pi/====
