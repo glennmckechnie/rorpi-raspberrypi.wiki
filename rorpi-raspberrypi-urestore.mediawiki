@@ -5,6 +5,7 @@ If you don't like it or can't get it working to your satisfaction then do the fo
 *Edit ''/etc/fstab'' and replace any references to '''ro''' with '''rw'''
 *Disable ''/etc/init.d/voyage-sync'' so that it doesn't start on bootup, or ever.
 *Edit ''checkroot-bootclean.sh'' and remove the lines that remount the root filesystem as rw or ro
+*Renable the swap file - ''update-rc.d dphys-swapfile enable''
 *Move anything in /ro back to its original locations.
 
 Keep an eye on the logs and remedy any complaints (probably non-existent files under ''/tmp''?)
