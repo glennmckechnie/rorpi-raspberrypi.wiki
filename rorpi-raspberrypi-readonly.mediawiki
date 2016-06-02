@@ -1,8 +1,8 @@
 ==Common sense==
-'''Rule #1''' Always keep an original when some stranger tells you to replace a file or directory. Heck, I do it for those I know and trust!
-
-I add .org to the end of the name, you'll probably work out your own method.
-
+'''Rule #1''' 
+*Always keep an original when some stranger tells you to replace a file or directory. Heck, I do it for those I know and trust!
+**I add .org to the end of the name, you'll probably work out your own method.
+===Naming of files===
 The files listed here, at least those that will replace your existing ones, have the added extension of .rorpi. After you move your old, original files out of the way, you can rename these as per that original name; or better yet symlink that name to them and that way you'll know at a glance what files you changed, for example...
  ln -s lighttpd.conf.rorpi lighttpd.conf
 
@@ -161,7 +161,7 @@ ln -sf /run/resolv.conf run
 
 ===/ro===
 Any file that needs write access when the system is running, needs to be shifted into this directory so that it can be suitably placed at boot time.
-On startup these files are copied to /tmp and they are required to be symlinked from their original locations to their new ones. It's laborious and its tempting to write a script to do the symlinking, but that only needs doing once, so...here we are
+On startup these files are copied to /tmp and they are required to be symlinked from their original locations to their new ones. It's laborious and its tempting to write a script to do the symlinking, but it only needs doing once, so...here we are
 
 Keep your wits about you with this section, because it can all get a little bit confusing. You need to delete the parent directories of anything copied here, then recreate that deleted directory as a symlink pointing to its new location under /tmp - in short it will have /tmp prepended to the path. The following covers the entries in /ro as listed above, and repeated below. At the least it should give you another view of what is intended.
 
@@ -248,7 +248,7 @@ ln remountrw rerw
 </pre>
 
 ==Completion - check weewx==
-Once all the above is in place on the system, you should be able to''reboot'' and start up without any issues - Hah! If you check your work now there may be fewer issues?
+Once all the above is in place on the system, you should be able to''reboot'' and start up without any issues - Hah! So, if you double check your work now there may be fewer issues?
 
 No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place, and that shouldn't require too much work, then go back and finish the 
 [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/rorpi-raspberrypi-preinstall#Install_weewx installation of weewx]
@@ -267,12 +267,12 @@ If you're finding that requires a lot of fiddling, then work out how to move tha
 
 ===Remember===
 Repeating, as it is important...
-*That while the ''/ro'' directory is preserved between reboots, its contents, which are copied to memory aren't. /ro's contents are stubs or templates that are copied to memory so that the OS can change them. Those changes will disappear on reboot which for the most part won't matter. However, if you include a file that you want to keep the changes to, then you MUST explicitly copy those changes back to /ro, ie:- make a "new" stub/template with your changes included.
-*That the $SYNC_DIRS, as configured by voyage-sync, are preserved between reboots. That could be a very long time to leave important data in memory, but on the other hand, it's a lot of writes to disk that won't have happened.
-*That backups are, of course, your responsibility.
-*That you can use any combination of writeable or read-only that suits you. We've locked up the SDcard. Extra USBdrives or USBsticks are a solution if you have the free slots. Your system, your choice.
-*And there is the network available, where you can push files to other machines.
-
+*That while the ''/ro'' directory is preserved between reboots, any content generated after it is copied to memory isn't. /ro's contents are stubs or templates that are copied to memory so that the OS can write to them. The content generated under the ones listed here are single session only so for those changes to disappear on reboot won't matter. However, if <u>you</u> include a file that you want to keep the changes to, then you MUST explicitly copy those changes back to /ro, ie:- make a "new" stub/template with your changes included. 
+**The /ro directory as it's configured in this HowTo, if you make no changes to it, needs no maintenance.
+*That the $SYNC_DIRS, as configured by '''voyage-sync''', are preserved between reboots. That sounds good but it can be a very long time between reboots, and therefore, to leave important data in memory. On the other hand, it's a lot of writes to disk that won't have happened; so you can sacrifice a few of those saved writes to performing some important intermediate writes/backups. Yes?
+*That any and all backups are, of course, your responsibility.
+*That you can use any combination of writeable or read-only that suits you. We've locked up the SDcard, it won't fail due to excessive writes (whatever that number may be). Extra USBdrives or USBsticks are also a possibility if you have the free slots. Your system, your choice.
+*And there is always the network. For starters, you can push data to other machines, and after that... the cloudy skies?
 
 ==What's left to do==
 
