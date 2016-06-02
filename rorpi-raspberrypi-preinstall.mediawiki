@@ -1,7 +1,7 @@
 ==Install Raspbian==
 Available at https://www.raspberrypi.org/downloads/raspbian/
 
-I used the full package for the initial install on a Pi 2B  
+I used the full package for the initial install on a Pi 2 B  
 <pre>
 Raspbian Jessie
 Full desktop image based on Debian Jessie
@@ -67,7 +67,7 @@ reboot so that sysV can take over the init duties, then...
 and reboot, yet again, to make sure that all is well.
 
 ===Install any extras===
-You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database/s. Jessie lite doesn't include rsync, so you will need to include it for use by both weewx and the read only (voyage-sync) scripts.
+You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database. Jessie lite doesn't include rsync, so you will need to install it for use by both weewx (if that transfer option is selected) and for use by the ''/etc/init.d/voyage-sync'' script.
 <pre>
 apt-get install lighttpd sqlite3 rsync
 </pre>
@@ -75,7 +75,7 @@ apt-get install lighttpd sqlite3 rsync
 These are the ones I like to have around - your list could well be different.
  apt-get install mc lynx byobu bootlogd multitail gdisk vim-gtk
 
-This is optional, but if you want a simple means of sending mail to another machine - output of cron etc. Its space to weight ratio is pretty good for what it does. Configuring it is very easy, whether to your local internal server or elsewhere. eg: https://wiki.debian.org/sSMTP
+This is optional, but if you want a simple means of sending mail to another machine - output of cron, log moves - it's not a bad choice. It has a good space to weight ratio for what it does. Configuring it is very easy, whether to your local internal server or elsewhere. eg: https://wiki.debian.org/sSMTP
  apt-get install  ssmtp # optional 
 
 and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''.
@@ -146,10 +146,10 @@ After a couple of hours running by the new install, that was just completed abov
 *python /usr/bin/weewx... shows 6.84Mbytes written to disk - that would be the html files and the database combined, a far smaller amount has been read - skin.conf and template files plus ???
 *rsyslogd... has written 348 Kbytes to disk in the form of logs
 *python /usr/bin/iotop -oaP has read 24 Kbytes from disk
-*ntp ... outr time daemon has written 4Kbytes to disk
+*ntp ... our time daemon has written 4Kbytes to disk
 
 === For the finished read-only installation===
-If you need convincing about the disk usage of the read-only setup that is the next step, then the following image shows the same weewx installation, as above, but after 9+ hours running as read-only.
+If you need convincing about the disk usage of the read-only setup, that is the next step, then the following image shows the same weewx installation, as above, but after 9+ hours running as read-only.
 [[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readonly-9hrs.png|iotop -oaP]]
 * No writes, 2 reads. The first is from iotop itself, the second from the ntp time daemon. Other than that - nothing, not even a journal update. I think we've met our target.
 
