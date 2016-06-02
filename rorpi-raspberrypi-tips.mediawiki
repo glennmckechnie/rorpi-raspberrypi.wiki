@@ -11,38 +11,37 @@ Either way - keep an active eye on your log files - particularly ''/var/log/sysl
 Using the busybox syslog daemon as a replacement for the standard installation is a good option for a read-only system as it can free a lot of memory co-opted by the /var/log directory that we boldly moved into the /tmp (tmpfs) area. Busybox-syslogd is designed to work for embedded systems and that is in affect what we are asking for with this setup.
 If you do change to it, then make sure you know how to use it effectively, especially if you need to get data from it for software ( in particular, weewx ) support.
 
-
 ===mount is busy===
 
 If you don't see this message at least once during your setup and settling in period, you're doing something wrong! Or you're very very lucky!
 
 This will be the systems reply when you are in read-write mode and want to drop back to read-only, and the system is (for whatever reason) using the drive partition.
 
-Most often this will happen after you've done an '''apt-get upgrade'''. It will also occur when you're setting up a new application to run from read-only and it has started using the drive partition already. It has a file open, or had a file open and the system is holding on to it - it may even be a dead file, zombie process or something quite simple, if you could only find and deal with it.
+Most often this will happen after you've done an '''apt-get update''' and associated '''apt-get upgrade'''. It will also occur when you're setting up a new application to run from read-only and it has started using the drive partition already. It has a file open, or had a file open and the system is holding on to it - it may even be a dead file, zombie process or something quite simple, if you could only find and deal with it.
 
 ====To find, or list open files====
 
 *'''iotop -oa''' # very useful and will often show the culprit in the first few seconds
 
-*'''lsof +L1; lsof|sed -n '/SYSV/d; /DEL\|(path /p;' |grep -Ev '/(dev|home|tmp|var)' '''    from https://wiki.debian.org/ReadonlyRoot
+*'''lsof +L1; lsof|sed -n '/SYSV/d; /DEL\|(path /p;' |grep -Ev '/(dev|home|tmp|var)' '''  this will often show the culprit straight up -- sourced from https://wiki.debian.org/ReadonlyRoot
 
 *'''fuser -v -m /''' # lists all open files - sockets etc. Needs refining to make sense of the output
 
 If there is no luck with any of these then you can start stopping services and hope you stumble on the culprit, if you then find it you can then switch to read only mode and restart that service - and watch your log files for any follow up problems.
-If you're sitting at the physical keyboard (no ssh session) then from your terminal change to <pre>init 1</pre> and try to remount / as ro from there, init 1 (rc1.d) should stop the majority of user daemons (services) by default.
-Failing all that, reboot.
+If you're sitting at the physical keyboard (no ssh session) then from your terminal change to <pre>init 1</pre> and try to remount / as ro from there, init 1 (dropping to rc1.d) should stop the majority of user daemons (services) by default.
+Failing all that, reboot. (You might feel dirty afterwards, but it does work.)
 
 ===tmpfs and its configuration===
 
 I'm still learning the ins and outs of tmpfs, it would pay for you to do that as well. Our new read-only system relies heavily on its optimal performance.
 
-It has a config file - ''/etc/default/tmpfs// - and that is worth paying close attention to; what is in there, and how it allocates resources.
+It has a config file - ''/etc/default/tmpfs'' - and that is worth paying close attention to; what is in there, and how it allocates resources.
 <pre>man tmpfs</pre>
 The default is to define seperate directories for ''/run/lock'' and ''/run/shm''. I've decided that, for my system, they can exist within the directory ''/run'' , and with a fixed size - '''RUN_SIZE=5242880''' rather than the suggested 9478800 it had before. I haven't noticed excessive growth and it seems to be more than adequate so far.
 
 Have a look at your usage requirements using <pre>df -h</pre> and see what space you are actually using, and decide what you may need in the future. Knowing your system requirements and your expectations you should then be able to adjust - tune - the options accordingly.
 
-I've also limited the overall size of '''TMPFS_SIZE''' from 50% to 40%, which has enabled '''apt-get''' to run without using a swap file. That alone is a plus.
+I've also limited the overall size of '''TMPFS_SIZE''' from 50% to 40%, which has enabled '''apt-get''' to run without using a swap file. That alone is a big plus.
 
 
 Every file system loaded into memory will use space.
@@ -68,20 +67,15 @@ remountro
 
 
 ==Help! - Asking for help==
-
-===We all need it at times.===
-
-A lot of the information in this HowTo is not unique, I accept that some may be more obscure than others but it has all been sourced from freely available information out in the community. A lot of solutions to most of the issues encountered with this project will be available on the internet. Some good search techniques should find enough to solve most of them, the answers may be scattered and drip fed at the worst end, but I'd be surprised if most can't be dealt with in a couple of finger taps, at worst a cup of coffee might be drunk.
-Having stuck my neck out and said it can all be solved out over there ''he waves vaguely.'' You may well have found something that is unique, or should be included in these notes, or is plain wrong and needs correcting! If so, feel free to raise it, contribute back, expand and generally make this a (another) one stop shop for any information that helps to turn a raspberry pi into a robust, reliable, read only workhorse. Arrr, and not a pirate in sight!
-
-===Asking for help.===
+===Otherwise known as...===
+Just saying "It doesn't work", doesn't work for me either.
 
 Remember, what appears to be clear as day to you, may not be to the person somewhere else, working on another project. Unless you can describe the problem clearly and concisely you risk losing their attention and co-operation.
 
 I can be accused of being too wordy at times - a fair point. I can also be accussed of being simplistic - also a fair point. But it is hard to cover all areas in few words, it's also too easy to assume that clarity is conveyed in a terse description.
 
 Don't be afraid to describe the problem fully - pretend the recipient has no clue what you're talking about.
-Describe the issue clearly. Add any supporting documentation that you think may help - extracts from log files can be helpful, changes made to config files can be critically important. Do make sure the extract is in context and include some of the irrelevant text before and after; if in doubt send a little more and allow the recipient to decide what's relevant or not. If you're still in doubt send what you have and offer to send more!
+Describe the issue clearly. Add any supporting documentation that you think may help - extracts from log files can be helpful, changes made to config files can be critically important. Do make sure the extract is in context and include some of the (seemingly) irrelevant text before and after; if in doubt send a little more and allow the recipient to decide what's relevant or not. If you're still in doubt send what you have and offer to send more!
 
 ==Links to useful information==
 *https://wiki.debian.org/ReadonlyRoot
