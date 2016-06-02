@@ -3,7 +3,7 @@ Otherwise known as a work in progress
 
 == Run a Raspberry Pi in read-only mode ==
 
-The goal is to run a Raspberry Pi with a read only root (/) file system, using tmpfs and bind mounts for any writable areas required to run the Pi and to also add the weewx weather station software ( http://weewx.com ). Its data is stored in an sqlite3 database and it uses a webserver to display the template generated html and image files. That's basically a stock standard weewx installation.
+The goal is to run a Raspberry Pi with a read-only root (/) file system, using tmpfs and bind mounts for any writable areas required to run the Pi and to also add the weewx weather station software ( http://weewx.com ). Weewx has its data stored in an sqlite3 database and it uses a webserver to display the template generated html and image files. That's basically a stock standard weewx installation.
 That goal should be extendable to many other programs or applications, but that's entirely up to you.
 
 
@@ -15,42 +15,42 @@ Besides the hardware you will need some robust linux expertise, or at the least,
 
 === History ===
 
-Pebble Linux was a wireless router that ran from a 64 Meg CF card sometime around 2003. I used this back then and it was a very capable Debian based distro. Easily upgradeable, highly configurable. Sadly it faded into the sunset and all but Pebbles shadow remains at archive.org [https://web.archive.org/web/20050204121941/http://www.nycwireless.net/pebble/pebble.README]
-VoyageLinux, at [http://mubox.voyage.hk/rpi]  has some vague remnants of it within, but then takes it to a new level with its own implementation. Most importantly, it shows that a raspberry pi can, with the aid of some VoyageLinux scripts, be made to run with minimal access to its root directory.
+Pebble Linux was a wireless router that ran from a 64 Meg CF card sometime around 2003. I used this back then and it was a very capable Debian based distro. Easily upgradeable, highly configurable. Sadly it faded into the sunset and all but Pebbles shadow remains at [https://web.archive.org/web/20050204121941/http://www.nycwireless.net/pebble/pebble.README archive.org.]
+Looking for that shadow turned up [http://linux.voyage.hk/ Voyage Linux] which also runs on a Pi as shown at [http://mubox.voyage.hk/rpi Voyage Mubox.]  That project has some vague remnants of Pebble within its pages, but then takes it to a new level with its own implementation. Most importantly, it shows that a raspberry pi can, with the aid of some VoyageLinux scripts, be made to run with read-only access to its root directory and allow additional software to run in that same, read-only, state.
 
-Pebble's or (RORPi's) final resurrection I hope to complete here. It served me well, may it live again.
+Pebble's or (RORPi's) final resurrection I hope to complete here. It once served me well, may it live again.
 
 === Reasoning ===
 
-Using SDCards in Raspberry Pi's doesn't have a good track record. A number of people have reported problems with corrupt systems and this makes another group of people even more nervous as they try and anticipate when they'll be caught out with a scrambled SDCard or USBstick.
+Using SDcards in Raspberry Pi's doesn't have a good track record. A number of people have reported problems with corrupt systems. This makes another group of people even more nervous as they try and anticipate when they'll be caught out with a scrambled SDcard or USBstick.
 
-To minimize this risk, highly active files that require write access can be moved off the SDCard and into memory ( or onto another writable drive - for example a USB stick). With fewer writes to the SDCard the theory is that fewer failures should occur on that critical main drive, which protects our other even more important files - weather data and hard fought system configurations.
-These can all be moved onto a USB stick by creating partitions there and mounting those back as /home, /var etc as needed. That takes care of the worst culprits and should deal with most cases, but what are the alternatives? That USB stick can also be a Ramdrive, that is, a tmpfs and that solution is often used for logfiles (/var/log) and other less critical files.
+To minimize this risk, highly active files that require write access can be moved off the SDcard and into memory ( or onto another writable drive - for example a USBstick). With fewer writes to the SDcard the theory is that fewer failures should occur on that critical main drive, which protects our other even more important files - weather data and hard fought system configurations.
+These system files can be moved onto a USBstick by creating partitions there and mounting those back as /home, /var etc as needed. That takes care of the worst culprits and should deal with most cases, but what are the alternatives? That USBstick can also be a Ramdrive, that is, a tmpfs and that solution is often used for logfiles (/var/log) and other less critical files.
 
-Then we have what is left behind. What bombs are ticking there, what is busily drilling holes in our media. Probably not much, but we can make that a known zero (or very close to it) if we mount the root (/) directory as read only.
-(If you have a Pi running at the moment install iotop and run it with iotop-oaP to see what's happening as regards writes to disks.)
+Then we have what is left behind. What bombs are ticking there, what is busily drilling holes in our media. Probably not much, but we can make that a known zero (or very close to it) if we mount the root (/) directory as read-only.
+(If you have a Pi running at the moment install ''iotop'' and run it with '''iotop -oaP''' to see what's happening as regards disk writes.)
 
 Can we stop all writes to the disk - No.
 Having the ext4 as read-only can attract a journal write during boot up, but that's once in a blue moon and the cmdline.txt addition of "fastboot" apparently fixes that.
 
 What we can do is greatly reduce the number of times we do write to disk and therefore eliminate that over-use risk.
-And for marginal SDCards that may be sooner than you think.
+And for marginal SDcards that may be sooner than you think.
 === An outline===
 ====A to be Done list====
-#Find a kernel with all the compiled modules that allow a read only root system to be created - Difficulty? None, it's DONE! Use a plain, vanilla, bog standard kernel. One of those comes packaged as the default in Raspbian [https://www.raspberrypi.org/downloads/raspbian/] How easy is that? You get to compile... nothing!
+#Find a kernel with all the compiled modules that allow a read only root system to be created - Difficulty? None, it's DONE! Use a plain, vanilla, bog standard kernel. One of those comes packaged as the default in [https://www.raspberrypi.org/downloads/raspbian/ Raspbian.] How easy is that? You get to compile... nothing!
 #Find a suitable Ramdrive package, create and format it, nurture it. Also DONE! Tmpfs seems to be the seamless replacement and is where /tmp resides anyway. No need for aufs or overlayfs (which should be there as a module if you did want to experiment.)
 #Find the myriad hidden and secretive files that need to write to disk and give them a home. DONE! The hard work has been done by history ie:- LRP (Linux Router Project), Pebble, Live CDs, Linux based embedded systems and of course, VoyageLinux with their Voyage Mubox. In truth, there's surprisingly few files that need it and for a weewx installation as outlined above the work has been done within the notes that follow.
 # X, you want to run an X server? Nope, that's not in the scope of this HowTo. Let me know how it goes but I don't expect this to run an X server, or rather - an X Desktop. It's a headless server, there's no need for it.
 ==== And a ToDo list ====
 #Various, nit picky little files like to write to isolated locations. We can make them happy with symlinks to /tmp.
-#Log files are an obvious group to be moved into memory - a tmpfs that's running in RAM - and that act alone reduces a fair workload on the SDCard. There are a few syslog substitutes and configuration changes that will reduce disk writes anyway, even if the files are left on the drive; they'll also help in a tmpfs setup - but more on that later.
-#Running a webserver locally for weewx is optional, it has the capacity to push the files to another location and this feature is often used to display the information to a broader audience. If the audience is local, small, or very trustworthy you may just want to publish them on the pi. To do this the webserver needs a writeable directory and we can do this in memory, especially as weewx generates all its web related files at start up and updates them with new data while it's running so any loss to a volatile memory is of no importance, and there are a lot of image files generated over the life of a weewx installation. (A recovery operation on a foobar'd USB stick of mine found a lot of deleted image files - months of weewx history scattered all over that dead drive.)
+#Log files are an obvious group to be moved into memory - a tmpfs that's running in RAM - and that act alone reduces a fair workload on the SDcard. There are a few syslog substitutes and configuration changes that will reduce disk writes anyway, even if the files are left on the drive; they'll also help in a tmpfs setup - but more on that later.
+#Running a webserver locally for weewx is optional, it has the capacity to push the files to another location and this feature is often used to display the information to a broader audience. If the audience is local, small, or very trustworthy you may just want to publish them on the pi. To do this the webserver needs a writeable directory and we can do this in memory, especially as weewx generates all its web related files at start up and updates them with new data while it's running so any loss to a volatile memory is of no importance, and there are a lot of image files generated over the life of a weewx installation. (A recovery operation on a foobar'd USBstick of mine found a lot of deleted image files - months of weewx history scattered all over that dead drive.)
 #The weewx database is THE super critical file that requires write access and recoverability.
 ##If it's an sqlite database I know that this method will handle it easily when running exclusively from memory.
 ##A mysql database is an alternative but it is a lot more demanding on the filesystem and has much higher memory and write requirements. It became too much work for me to confine it to limited memory (and it is limited) but I feel that it could be moved to its own drive (USBstick or USBdrive) and should be manageable there - that setup does need a lot more, and thorough testing though.
-##If your network link is solid there's also the option to push the mysql data to a remote database, avoiding this problem altogether.
+##If your network link is solid there's also the option to push the mysql data to a remote database, possibly reducing the local mysql memory and write requirements further.
 ##The sqlite database has worked flawlessly for me. It's your decision which type that you will use, and where to place it. What scale of importance do you place on its integrity when each method has its upside and downside. So, for this HowTo it's decided - sqlite ;-) DONE!
-# Finally, Some clever scripting to do all these repetitive tasks on bootup and shutdown. Also DONE! Thank you to Voyage Linux and their voyage-util package. We don't need all its contents, and in fact we need very little of it and that too with slight modifications, but credit where it's due.
+# Finally, Some clever scripting to do all these repetitive tasks on bootup and shutdown. Also DONE! Thank you to Voyage Linux and their voyage-util package. We don't need all its contents, and in fact we need very little of it and that too with slight modifications, but all credit where it's due.
 
 
 What does require our attention?
@@ -58,13 +58,14 @@ What does require our attention?
 
 You'll possibly need one - GASP!- but not always.
 
-If you expect to have a lot of files in memory then you may need to enable the swapfile, but *only* when it's mounted as read-write and you're performing apt-get operations. Apt is a hungry beast and there's no point in starving it. It's working on our side and we do need it if we want the update simplicity that Debian (Raspbian) provides. Oddly enough it doesn't seem to use the space, it just insists that it needs the memory to be available.
+If you expect to have a lot of files in memory then you may need to enable the swapfile, but *only* when the drive is mounted as read-write and you're performing apt-get operations. 
+Apt is a hungry beast and there's no point in starving it. It's working on our side and we do need it if we want the update simplicity that Debian (Raspbian) provides. Oddly enough it doesn't seem to use the space, it just insists that it needs the memory to be available.
 
 The swap file can be moved off the root partion. I have had mine on a USBstick, next to the database backups - after all what could go wrong? ;-)
 
-As time goes by, the need to mount the / drive as read-write will reduce greatly and I don't see it as being a problem, it's just one of those compromises we sometimes need to make.
+As time goes by, the need to mount the / drive as read-write will reduce greatly so swap will be turned off for the most part. If it's turned off it's definitely not a problem. Having it around for very occasional use is just one of those compromises we sometimes need to make.
 
-I haven't tried it, but having the swap file enabled permanently may also prevent out of memory errors in the early stages of system testing. I've never had one (yet) and you'd want to be able to work out an alarm system when it was being activated, but it could possibly prove useful - especially mounted on a spare USB stick ''/etc/dphys-swapfile'' is the config file to reset its location.
+I haven't tried it, but having the swap file enabled permanently may also prevent "out of memory errors" in the early stages of system testing (presuming you may change the setup considerably?). I've never had one (yet) and you'd want to be able to work out an alarm system when it was being activated, but it could possibly prove useful - especially mounted on a spare USBstick ''/etc/dphys-swapfile'' is the config file to reset its location.
 See later notes under [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/rorpi-raspberrypi-tips#tmpfs_and_its_configuration tmpfs and its configuration] for an expansion on this issue.
 
 
@@ -72,7 +73,7 @@ See later notes under [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/
 
 If you keep your database in memory (or for that matter, any critical file), it needs to be backed up regularly, very regularly. If you keep it on disk that routine drops back to regularly, or even very regularly.
 
-This setup can save selected files to the SDCard on a graceful shutdown and restore those same files on startup but that's a very long time floating in the ether.
+This setup can save selected files to the SDcard on a graceful shutdown and restore those same files on startup but that's a very long time floating in the ether.
 
 Nothing, Nothing will save anything in memory upon a power failure, or system freeze. I guarantee you'll stand there and look blank while realisation sets in - hopefully you'll just shrug rather than slump.
 
@@ -87,7 +88,7 @@ Don't know. but a watchful eye won't go amiss, just as for any system.
 *Log files can grow in size and swallow valuable memory. This may become an issue if there are no watchdogs in place to handle them?
 *Write scripts to delete old logs after they've been sent off site.
 **Contribute same scripts back for inclusion in these notes?
-*Watch the logs, look for any read only failures (that's daemons that decide to write to disk and then complain because its locked and read only - dhcp, ntp, networking should all behave well, but others I've missed, or extras that you install?)
+*Watch the logs, look for any read only failures (that's daemons that decide to write to disk and then complain because its locked and read only - dhcp, ntp, networking should all behave well; but others I've missed, or extras that you install?)
 **Make notes of solution to said errant daemons and contribute same back for inclusion in these notes?
 *Keep an eye on free memory, process usage, system load, file system sizes (tmpfs in particular, which is memory used and unavailable) available memory, memory, and of course memory!
 **Write clever script to monitor these and contribute same back for inclusion in these notes?
@@ -98,7 +99,7 @@ Don't know. but a watchful eye won't go amiss, just as for any system.
 
 Ah, good question. There's just me here, I'll help with the odd question - easy answers will be freely given. Difficult questions I'll give to my doppelganger, but only if he's got his clever hat on.
 
-The Linux community is large and scattered, but there's no real magic in any of this. Anyone with a solid Linux background should be able to work it out.
+The Linux community is large and scattered, and there's no real magic in any of this. Anyone with a solid Linux background should be able to work it out.
 Any keen beginner can use it as a reason to learn more about the nuts and bolts of their system.
 
 None of the information in this HowTo is truly unique, I accept that some may be more specific than others but it's all been sourced from freely available information out there in the Linux community.
