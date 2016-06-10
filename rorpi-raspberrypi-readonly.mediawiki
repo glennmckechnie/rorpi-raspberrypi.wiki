@@ -222,6 +222,11 @@ The following directories need to be created so that the daemons can write their
 /var/lib/logrotate
 /var/lib/ntp
 </pre>
+And give ntp ownership of its directory
+<pre>
+cd /var/lib 
+chown ntp.ntp ntp
+</pre>
 
 ====/var/spool====
 The following directories also need to be created so that their daemons can also write their occasional status file and remain equally happy. Again, Remember the symlinks to be created, as per above.
