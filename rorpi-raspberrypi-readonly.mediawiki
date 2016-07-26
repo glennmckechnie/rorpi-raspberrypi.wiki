@@ -45,9 +45,9 @@ To show the differences between the original (.org) and .rorpi files, you can us
 that shows a couple of lines have been commented out (+#). We aren't uploading and this saves us setting them up as writable locations. Less work == good work!
 
 ==Contents of file==
-The file...is yet to be uploaded
+The files are available at https://github.com/glennmckechnie/rorpi-raspberrypi . Ownership of those files has been confused somewhat (by githubs method, but I'll work on fixing that sometime soon?) but if you check/change their ownership/permissions to that of the originals all should be good.
 
-Contents of rorpi-raspberrypi-master.zip files and directories essential for configuring this setup (a weewx system) as read-only.
+Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HpwTo, are as follows...
 
 <pre>
 ├── boot
