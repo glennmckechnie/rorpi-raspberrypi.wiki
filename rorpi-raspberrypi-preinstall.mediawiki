@@ -25,16 +25,24 @@ So it doesn't matter which you use, the Lite version probably just means you'll 
 ===Sudo===
 Just a note, you won't find ''sudo'' prefixing many commands in these instructions. We are working at the root system level anyway so we can't get any closer to the coal face than that. If something goes wrong, sudo doesn't supply enough distance.
 
-Why are we running at the "root system level anyway?" Because that's what we are installing, not quite from the ground up but we are certainly poking and prodding at the base configuration.
+Why are we running at the "root system level anyway?" Because that's what we are installing; the base operating system. Perhaps not quite from the ground up but we are certainly poking and prodding at the base configuration.
 
-So, log in as root (using '''sudo -i''' from your ''pi'' account.) If you want to do it all from your pi account and by using sudo "then you do like a challenge" is probably the best way to put it.
+So, log in as root (using '''sudo -i''' from your ''pi'' account.) If you want to do it all from your pi account and by using sudo "then you do like a challenge" is probably one way to put it.
 
 Live on the edge - switch to the root account and at the worst you may be able to tell a good story or two at the campfire.
 
 Once everything is up and running that's another story of course.
 
+===Writing the image file===
+This step is well covered elsewhere (there will be instructions available where you got the image from.)
+If you are using linux to dd the file to the SDCard, and it's not working as you'd expect,  then may I suggest the liberal use of the '''sync''' command. In fact if you use the ''sync'' option with '''dd''' that may also help if you are on a touchy system as I found mine to be - which became evident with unbootable SDCards that became trouble free after ''sync'' was used.
+<pre>
+ dd if=/path/to/input_file of=/dev/sdx(ie: your SDCard) conv=noerror,sync bs=4M status=prog
+ sync
+</pre>
+
 ===Update the system===
-Run these commands before doing anything else to the fresh installation...
+Boot it up and then run the following commands before doing anything else to the fresh installation...
 <pre>
 apt-get update
 apt-get dist-upgrade
@@ -47,15 +55,15 @@ The file system should have expanded to fill the drive on boot-up, select the ''
 Select your preferred '''Boot option''' then select ''' Internationalisation Options''' as now is a good time to set your locale, timezone etc.
 
 Do anything else on that first menu, then go to option 9 '''Advanced Options''' and run through that list.
-*'''BUT DO''' go to the A3 option, '''Memory Split''' - and set the value there to 16, it's all you should need, plus some.
+*'''BUT DO''' go to the A3 option, '''Memory Split''' - and set the value there to 16, it's all you should need for a console setup, plus some.
 Once you've finished with that configuration step, it would be best to reboot the Pi and cement any changes that were made.
 
 === Remove systemd===
 Having done the above we then remove systemd.
 
-Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d. Besides I'm way more familiar with the sysV init commands, and systemd is redundant in this case.
+Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d . Besides I'm way more familiar with the sysV init commands, and systemd is redundant in this case.
 
-If you want to continue with this read only HowTo , '''and''' keep systemd on the system then let me know how it goes, and what mods to make. I don't recall any one saying '''Don't''' and I believe it is worth trying, if only to make the process easier - plus it's probably inevitable at sometime soon. King Canute and tides/waves comes to mind.
+If you want to continue with this read only HowTo , '''and''' keep systemd on the system then let me know how it goes, and what mods to make. I don't recall any one saying '''Don't''' and I believe it is worth trying, if only to make the process easier - plus it's probably inevitable at sometime soon. King Canute and tides(or waves) comes to mind.
 
 So, taking selected advice from http://without-systemd.org/wiki/index.php/Main_Page we then
  apt-get install sysvinit-core sysvinit-utils
@@ -67,7 +75,7 @@ reboot so that sysV can take over the init duties, then...
 and reboot, yet again, to make sure that all is well.
 
 ===Install any extras===
-You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database. Jessie lite doesn't include rsync, so you will need to install it for use by both weewx (if that transfer option is selected) and for use by the ''/etc/init.d/voyage-sync'' script.
+You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database. Jessie lite doesn't include rsync, so you will need to install it for use by both weewx (if that transfer option is selected) and for use by the ''/etc/init.d/voyage-sync'' script. lighttpd is the webserver.
 <pre>
 apt-get install lighttpd sqlite3 rsync
 </pre>
@@ -104,7 +112,7 @@ apt-get autoremove # this will.
 </pre>
 
 ==Install weewx==
-You can install weewx now and that will give you a standard install. There's no read-only setup done yet, that is the next step, so you'll be writing directly to the SDCard. But you will have a working weewx installation at the end of this section.
+You can install weewx now and that will give you a standard install. There's no read-only setup done yet, that is the next step in this HowTo, so if you run it you'll be writing directly to the SDCard. But you will have a working weewx installation at the end of this section.
 
 The lighttpd webserver should be configured already, the database location will be generated upon the installation of weewx. These locations will be seamlessly moved to memory, or /tmp when we do the read-only setup later. The database location may require extra thought - but more on that later.
 
