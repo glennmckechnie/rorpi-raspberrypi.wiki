@@ -4,12 +4,12 @@ Otherwise known as a work in progress
 == Target audience ==
 This HowTo is aimed at users of the WeeWx weather station software, and those who are familiar with the RaspberryPi and with the Linux operating system. 
 
-It is a slightly more advanced installation method than most users would encounter, that doesn't make it for advanced users only though. The decision is solely yours, read this HowTo and match it to your comfort level.
-Wade into it now or come back later when you feel more confident and bolder. Only you can tell where that line truly fits.
+It is a slightly more advanced installation method than most users will encounter, that doesn't make it for advanced users only though. The decision whether to proceed is solely yours, read this HowTo and match it to your comfort level.
+Wade into it now or come back later. Only you can tell what truly fits.
 
 To put it another way...
 
-The wary should probably stick to a standard installation, the adventurous may want to give this a go.
+The wary should probably stick to a standard installation, the adventurous may want to give this a go. The bold will decide for themselves!
 
 == Run a Raspberry Pi in read-only mode ==
 
