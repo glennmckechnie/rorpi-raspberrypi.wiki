@@ -1,6 +1,16 @@
 =Draft version=
 Otherwise known as a work in progress
 
+== Target audience ==
+This HowTo is aimed at users of the WeeWx weather station software, and those who are familiar with the RaspberryPi and with the Linux operating system. 
+
+It is a slightly more advanced installation method than most users would encounter, that doesn't make it for advanced users only though. The decision is solely yours, read this HowTo and match it to your comfort level.
+Wade into it now or come back later when you feel more confident and bolder. Only you can tell where that line truly fits.
+
+To put it another way...
+
+The wary should probably stick to a standard installation, the adventurous may want to give this a go.
+
 == Run a Raspberry Pi in read-only mode ==
 
 The goal is to run a Raspberry Pi with a read-only root (ROR) file system. We will also add the weewx weather station software ( http://weewx.com ) to utilize this ROR environment. At its simplest, Weewx has its data stored in an sqlite3 database and it uses a local webserver to display the template generated, html and image files, these files will also use the tmpfs and bind mount additions created for the ROR system.
