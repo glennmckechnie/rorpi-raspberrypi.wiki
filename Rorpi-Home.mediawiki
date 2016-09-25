@@ -1,6 +1,9 @@
 =Draft version=
 Otherwise known as a work in progress
 
+== Discussion group ==
+For discussion, visit the google group at https://groups.google.com/forum/#!forum/rorpi-discussion
+
 == Target audience ==
 This HowTo is aimed at users of the WeeWx weather station software, and those who are familiar with the RaspberryPi and with the Linux operating system. 
 
