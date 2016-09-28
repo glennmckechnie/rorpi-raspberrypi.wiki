@@ -47,7 +47,7 @@ that shows a couple of lines have been commented out (+#). We aren't uploading a
 ==Contents of file==
 The files are available at https://github.com/glennmckechnie/rorpi-raspberrypi . Ownership of those files has been confused somewhat (by githubs method, but I'll work on fixing that sometime soon?) but if you check/change their ownership/permissions to that of the originals all should be good.
 
-Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HpwTo, are as follows...
+Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HowTo, are as follows...
 
 <pre>
 ├── boot
@@ -105,7 +105,7 @@ Contents of the rorpi-raspberrypi-master.zip,  showing files and directories tha
 
 </pre>
 === /boot ===
-*''cmdline.txt.rorpi'' this now includes '''fastboot noswap ro''' to ensure we start under the right conditions. fatsboot skips any file system checks, noswap disables the swap (although we can use one still), and ro forces read-only mode on boot up which forces further changes in a couple of init.d files, but also removes the need for one of the original Voyage Linux scripts - ''/etc/init.d/voyage-util''. 
+*''cmdline.txt.rorpi'' this now includes '''fastboot noswap ro''' to ensure we start under the right conditions. fastboot skips any file system checks, noswap disables the swap (although we can use one still), and ro forces read-only mode on boot up which forces further changes in a couple of init.d files, but also removes the need for one of the original Voyage Linux scripts - ''/etc/init.d/voyage-util''. 
 
 
 === /etc ===
@@ -127,7 +127,7 @@ then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriat
  tmpfs           /tmp            tmpfs   nosuid,nodev         0       0
 
 *'''resolv.conf -> /etc/resolvconf/run/resolv.conf''' replace the existing resolv.conf file with a symlink to '' /etc/resolvconf/run/resolv.conf''  <pre>ln -sf /etc/resolvconf/run/resolv.conf /etc/resolv.conf</pre>
-==== /etc/defaults ====
+==== /etc/default ====
 
 *''tmpfs''  - the essential config file for the tmpfs. It allocates memory size and default directories to be created under /tmp
 *''voyage-util'' - This is the main configuration file for setting up the pi with writeable directories. Read and understand how it works if you want to re-purpose the finished rorpi install for another application. 
@@ -136,7 +136,7 @@ then add the ''',ro''' and ''',ro,noatime''' strings to your file, as appropriat
 *''checkroot-bootclean.sh.rorpi'' edited to allow read-write access to clean the directories. Edits needed because we now mount the system as read-only at boot time. Don't symlink this, just rename it to '''checkroot-bootclean.sh'''
 
 The following is <u>the</u> essential init script that configures the tmpfs directories.
-*''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and transfers them to the tmpfs area on start up. Its config file is at ''/etc/defaults/voyage-util'' as outlined above.
+*''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and transfers them to the tmpfs area on start up. Its config file is at ''/etc/default/voyage-util'' as outlined above.
 
 This is an init script file and needs to be configured by the system start-up tools. Use the following command to perform this 
 <pre>update-rc.d voyage-sync defaults</pre>  which should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place. 
