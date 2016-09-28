@@ -47,59 +47,63 @@ that shows a couple of lines have been commented out (+#). We aren't uploading a
 ==Contents of file==
 The files are available at https://github.com/glennmckechnie/rorpi-raspberrypi . Ownership of those files has been confused somewhat (by githubs method, but I'll work on fixing that sometime soon?) but if you check/change their ownership/permissions to that of the originals all should be good.
 
-Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HowTo, are as follows...
+Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HowTo, are as follows. Also included are the (owner/group permissions) as required...
 
 <pre>
-├── boot
-│   └── cmdline.txt.rorpi
-├── etc/
-│   ├── dphys-swapfile.rorpi
-│   ├── fstab.rorpi
-│   ├── inittab.rorpi
-│   ├── motd.rorpi
-│   ├── ntp.conf.rorpi
+├── boot (root/root 0755)
+│   └── cmdline.txt.rorpi  (root/root 0755)
+├── etc/  (root/root 0755)
+│   ├── dphys-swapfile.rorpi (root/root 0644)
+│   ├── fstab.rorpi (root/root 0644)
+│   ├── inittab.rorpi (root/root 0644)
+│   ├── motd.rorpi (root/root 0644)
+│   ├── ntp.conf.rorpi (root/root 0644)
 │   ├── resolv.conf.rorpi -> /etc/resolvconf/run/resolv.conf
-│   ├── default/
-│   │   ├── tmpfs.rorpi
-│   │   └── voyage-util
-│   ├── init.d/
-│   │   ├── checkroot-bootclean.sh.rorpi*
-│   │   └── voyage-sync*
-│   ├── lighttpd/
-│   │   └── lighttpd.conf
+│   ├── default/  (root/root 0755)
+│   │   ├── tmpfs.rorpi (root/root 0644)
+│   │   └── voyage-util (root/root 0644)
+│   ├── init.d/  (root/root 0755)
+│   │   ├── checkroot-bootclean.sh.rorpi*  (root/root 0755)
+│   │   └── voyage-sync*  (root/root 0755)
+│   ├── lighttpd/  (root/root 0755)
+│   │   └── lighttpd.conf  (root/root 0644)
 │   ├── resolv.conf -> /etc/resolvconf/run/resolv.conf
-│   └── resolvconf/
+│   └── resolvconf/  (root/root 0755)
 │       └── run -> /run/resolvconf/
-├── lib/
-│   └── voyage-utils/
-│       └── 100-rpi*
-├── ro/
+├── lib/  (root/root 0755)
+│   └── voyage-utils/  (root/root 0755)
+│       └── 100-rpi*  (root/root 0755)
+├── ro/  (root/root 0755)
 │   ├── a-ro-gets-written-to-tmp-and-is-never-synced-back
-│   ├── home/
-│   │   └── pi/
-│   └── var/
-│       ├── lib/
-│       │   ├── dhcp/
-│       │   ├── dhcpcd5/
-│       │   ├── logrotate/
-│       │   └── ntp/
-│       ├── spool/
-│       │   ├── cron/
-│       │   │   └── crontabs/
-│       │   └── rsyslog/
-│       └── www/
-│           └── html/
-│               └── weewx/
-├── root/
-│   ├── .bash_logout
-│   └── .bashrc-append
-└── usr/
-    └── local/
-        └── sbin/
-            ├── fastreboot*
-            ├── remountro*
-            ├── remountrw*
-            ├── remove.docs*
+│   ├── home/  (root/root 0755)
+│   │   └── pi/  (pi/pi 0755)
+│   │       ├── .bash_logout   (pi/pi 0644)
+│   │       └── .bashrc-append   (pi/pi 0644)
+│   └── var/  (root/root 0755)
+│       ├── cache/   (root/root 0755)
+│       │   └── unbound/   (root/root 0755)
+│       ├── lib/   (root/root 0755)
+│       │   ├── dhcp/   (root/root 0755)
+│       │   ├── dhcpcd5/   (root/root 0755)
+│       │   ├── logrotate/   (root/root 0755)
+│       │   └── ntp/   (root/root 0755)
+│       ├── spool/  (root/root 0755)
+│       │   ├── cron/   (root/root 0755)
+│       │   │   └── crontabs/   (root/crontab 1730)
+│       │   └── rsyslog/   (root/root 0700)
+│       └── www/   (root/root 0755)
+│           └── html/   (root/root 0755)
+│               └── weewx/   (root/root 0755)
+├── root/   (root/root 0700)
+│   ├── .bash_logout  (root/root 0644)
+│   └── .bashrc-append  (root/root 0644)
+└── usr/   (root/root 0755)
+    └── local/   (root/root 0755)
+        └── sbin/   (root/root 0755)
+            ├── fastreboot*   (root/root 0755)
+            ├── remountro*   (root/root 0755)
+            ├── remountrw*   (root/root 0755)
+            ├── remove.docs*   (root/root 0755)
             ├── rero -> remountro*
             └── rerw -> remountrw*
 
