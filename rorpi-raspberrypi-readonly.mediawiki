@@ -112,7 +112,7 @@ Contents of the rorpi-raspberrypi-master.zip,  showing files and directories tha
 
 *''motd.rorpi'' - rorpi artwork, version and link
 *''ntp.conf.rorpi'' - this is the default file but is included as a reminder that you can change the servers to local ones. it also has 2 lines commented out (for ip6 that were causing bother.)
-*''dphys-swapfile.rorpi'' - config file for the swap file - edit it to change the swap files location. If you use a USB drive as read-write then it would make sense to move this to there. Wherever it is located, it will only be used when it is called by the remountrw command.
+*''dphys-swapfile.rorpi'' - config file for the swap file. This is the original and unaltered version - edit it to change the swap files location. If you use a USB drive as read-write then it would make sense to move this to there. Wherever it is located, it will only be used when it is called by the remountrw command.
 *''fstab.rorpi'' - match this example to your file, the contents of this one are...
 <pre>
 proc            /proc           proc    defaults             0       0
@@ -139,7 +139,7 @@ The following is <u>the</u> essential init script that configures the tmpfs dire
 *''voyage-sync'' - the work horse that syncs the tmpfs directories back to the read-only media on shutdown and transfers them to the tmpfs area on start up. Its config file is at ''/etc/default/voyage-util'' as outlined above.
 
 This is an init script file and needs to be configured by the system start-up tools. Use the following command to perform this 
-<pre>update-rc.d voyage-sync defaults</pre>  which should be enough to set the rc0.d, rc6.d and rcS.d symlinks in place. 
+<pre>update-rc.d voyage-sync defaults</pre>  which will set the rc0.d, rc6.d and rcS.d symlinks in place. 
 
 While we possibly need the swapfile, we only want it to run when we decide, so we disable its automatic startup.
  update-rc.d  dphys-swapfile disable
