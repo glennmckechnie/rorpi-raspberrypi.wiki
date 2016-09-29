@@ -157,11 +157,12 @@ While we possibly need the swapfile, we only want it to run when we decide, so w
 *''lighttpd.conf.rorpi'' - The configuration file for our choice of web server. If you haven't already, '''apt-get install lighttpd''' and then copy the above version of lighttpd.conf over and use it as the configuration file.
 (You could also use nginx as the webserver but the configuration of that is entirely up to you, it will run on a read-root pi setup though as Voyage Mubox uses it.)
 
-==== /etc/resolv.conf ====
-*'''run -> /run/resolvconf''' - replace the existing run file with a symlink to ''/run/resolv.conf'' 
+==== /etc/resolvconf ====
+
+*'''run -> /run/resolvconf''' - replace the existing run file with a symlink to ''/run/resolvconf'' 
 <pre>
 cd /etc/resolvconf
-ln -sf /run/resolv.conf run
+ln -sf /run/resolvconf run
 </pre>
 
 ===/lib/voyage-utils===
