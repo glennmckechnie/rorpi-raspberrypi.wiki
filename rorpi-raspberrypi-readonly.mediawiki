@@ -46,14 +46,14 @@ that shows a couple of lines have been commented out (+#). We aren't uploading a
 
 ==Contents of file==
 The files are viewable at https://github.com/glennmckechnie/rorpi-raspberrypi . Ownership of those files has been confused somewhat but if you check/change their ownership/permissions to that as shown by the following listing.
-
+----
 '''Update:-''' Those same files are now available within the included compressed file '''rorpi-ro-setup.0.0.3.tar.gz''' which is available directly at https://github.com/glennmckechnie/rorpi-raspberrypi/raw/master/rorpi-ro-setup.0.0.3.tar.gz or can be found within the master zip file.
 
 This compressed file should contain all the files needed, but with the added bonus of retaining the correct owner, group and permissions - if it is unpacked using the command '''tar -zxf rorpi-ro-setup.0.0.3.tar.gz''' directly onto the pi's (or other linux systems) filesystem. It will unpack under a directory named ''rorpi-ro-setup'' which can be placed anywhere that is convenient. I'd suggest ''/root'' as that will force any further actions to be performed as root (or sudo) and prevent unintended changes.
 
-'''Update2:-''' ssinfod has contributed a script to automate this page. If you trust the contents of the tarball above, and are willing to allow a script to perform the actions described on this page then, as root, run rorpi-script.sh and it will perform the steps required. It's available in the [https://github.com/glennmckechnie/rorpi-raspberrypi/tree/master/helper-scripts helper-script directory]
+'''Update2:-''' ssinfod has contributed a script to automate this page. If you trust the contents of the tarball above, and are willing to allow a script to perform the actions described on this page then, as root, run '''rorpi-script.sh''' and it will perform the steps required. It's available in the [https://github.com/glennmckechnie/rorpi-raspberrypi/tree/master/helper-scripts helper-script directory]
 This is a great addition to the process but you still need to understand what is being done to your system, so continue reading this page, or comeback after running it. The script won't explain or educate you about what's being done, but it sure does make the process easier, especially when doing multiple systems (or doing them infrequently).
-
+----
 Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HowTo, are as follows. '''Update:-''' Also included are the (owner/group permissions) as required, and most recently the addition of a compressed master file ...
 
 <pre>
