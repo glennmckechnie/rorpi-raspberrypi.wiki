@@ -72,7 +72,7 @@ Just saying "It doesn't work", doesn't work for me either.
 
 Remember, what appears to be clear as day to you, may not be to the person somewhere else, working on another project. Unless you can describe the problem clearly and concisely you risk losing their attention and co-operation.
 
-I can be accused of being too wordy at times - a fair point. I can also be accussed of being simplistic - also a fair point. But it is hard to cover all areas in few words, it's also too easy to assume that clarity is conveyed in a terse description.
+I can be accused of being too wordy at times - a fair point. I can also be accused of being simplistic - also a fair point. But it is hard to cover all areas in few words, it's also too easy to assume that clarity is conveyed in a terse description.
 
 Don't be afraid to describe the problem fully - pretend the recipient has no clue what you're talking about.
 Describe the issue clearly. Add any supporting documentation that you think may help - extracts from log files can be helpful, changes made to config files can be critically important. Do make sure the extract is in context and include some of the (seemingly) irrelevant text before and after; if in doubt send a little more and allow the recipient to decide what's relevant or not. If you're still in doubt send what you have and offer to send more!
