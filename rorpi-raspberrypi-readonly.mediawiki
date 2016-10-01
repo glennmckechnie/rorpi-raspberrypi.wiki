@@ -47,9 +47,9 @@ that shows a couple of lines have been commented out (+#). We aren't uploading a
 ==Contents of file==
 The files are viewable at https://github.com/glennmckechnie/rorpi-raspberrypi . Ownership of those files has been confused somewhat but if you check/change their ownership/permissions to that as shown by the following listing.
 
-'''Update:-''' Those same files are now available within the included compressed file '''rorpi-ro-setup.0.0.2.0.tar.gz''' which is available directly at https://github.com/glennmckechnie/rorpi-raspberrypi/raw/master/rorpi-ro-setup.0.0.2.0.tar.gz or can be found within the master zip file.
+'''Update:-''' Those same files are now available within the included compressed file '''rorpi-ro-setup.0.0.3.tar.gz''' which is available directly at https://github.com/glennmckechnie/rorpi-raspberrypi/raw/master/rorpi-ro-setup.0.0.3.tar.gz or can be found within the master zip file.
 .
-This compressed file should contain all the files needed, but with the added bonus of retaining the correct owner, group and permissions - if it is unpacked using the command '''tar -zxf rorpi-ro-setup.0.0.2.0.tar.gz''' directly onto the pi's (or other linux systems) filesystem. It will unpack under a directory named ''rorpi-ro-setup'' which can be placed anywhere that is convenient. I'd suggest ''/root'' as that will force any further actions to be performed as root (or sudo) and prevent unintended changes.
+This compressed file should contain all the files needed, but with the added bonus of retaining the correct owner, group and permissions - if it is unpacked using the command '''tar -zxf rorpi-ro-setup.0.0.3.tar.gz''' directly onto the pi's (or other linux systems) filesystem. It will unpack under a directory named ''rorpi-ro-setup'' which can be placed anywhere that is convenient. I'd suggest ''/root'' as that will force any further actions to be performed as root (or sudo) and prevent unintended changes.
 
 Contents of the rorpi-raspberrypi-master.zip,  showing files and directories that are required for continuing this HowTo, are as follows. '''Update:-''' Also included are the (owner/group permissions) as required, and most recently the addition of a compressed master file ...
 
