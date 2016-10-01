@@ -98,6 +98,7 @@ Contents of the rorpi-raspberrypi-master.zip,  showing files and directories tha
 │       └── www/   (root/root 0755)
 │           └── html/   (root/root 0755)
 │               └── weewx/   (root/root 0755)
+│                   └── NOAA/   (root/root 0755)
 ├── root/   (root/root 0700)
 │   ├── .bash_logout  (root/root 0644)
 │   └── .bashrc-append  (root/root 0644)
@@ -247,6 +248,7 @@ The following directories also need to be created so that their daemons can also
 
 ====/var/www/html/weewx ====
 An empty directory required for the weewx webserver when it is hosted locally. The contents created under this will disappear on reboot, but a new set will appear after weewx restarts again. Finally, Remember the symlinks to be created, as per above.
+'''Update:''' It's been pointed out that for a long running system, the NOAA directory within weewx/ could become an unnecessary burden if we regenerate it each time. I've added a stub for it's creation here, and will get around to scripting it's repopulation sometime in the distant future - unless someone beats me to it?
 
 === /usr/local/sbin ===
 
@@ -257,7 +259,7 @@ An empty directory required for the weewx webserver when it is hosted locally. T
 *'''rero -> remountro''' - convenience symlink, also aliased in your ~/.bashrc files so this and the next are optional
 *'''rerw -> remountrw''' - convenience symlink. If you want them, then create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
 <pre>
-cd  /usr/local/sbin
+cd  /usr/local/sbin│               └── weewx/   (root/root 0755)
 ln -s remountro rero
 ln -s remountrw rerw
 </pre>
