@@ -77,6 +77,8 @@ I can be accused of being too wordy at times - a fair point. I can also be accus
 Don't be afraid to describe the problem fully - pretend the recipient has no clue what you're talking about.
 Describe the issue clearly. Add any supporting documentation that you think may help - extracts from log files can be helpful, changes made to config files can be critically important. Do make sure the extract is in context and include some of the (seemingly) irrelevant text before and after; if in doubt send a little more and allow the recipient to decide what's relevant or not. If you're still in doubt send what you have and offer to send more!
 
+'''Update:''' There is now a google group at https://groups.google.com/forum/#!forum/rorpi-discussion
+
 ==Links to useful information==
 *https://wiki.debian.org/ReadonlyRoot
 *https://www.edx.org/course/introduction-linux-linuxfoundationx-lfs101x-0
