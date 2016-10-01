@@ -258,16 +258,16 @@ An empty directory required for the weewx webserver when it is hosted locally. T
 *'''rerw -> remountrw''' - convenience symlink. If you want them, then create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
 <pre>
 cd  /usr/local/sbin
-ln remountro rero
-ln remountrw rerw
+ln -s remountro rero
+ln -s remountrw rerw
 </pre>
 
 ==Completion - check weewx==
-Once all the above is in place on the system, you should be able to''reboot'' and start up without any issues - Hah! So, if you double check your work now there may be fewer issues?
+Once all the above is in place on the system, you should be able to ''reboot'' and start up without any issues - Hah! So, if you double check your work now there may be fewer issues?
 
 No doubt there will be few tweaks to perform, or some head scratching going on. Once the niggles are put in their place, and that shouldn't require too much work, then go back and finish the 
 [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/rorpi-raspberrypi-preinstall#Install_weewx installation of weewx]
-If you already installed weewx, then start it up again and check the logs for errors.
+If you've already installed weewx, then start it up again and check the logs for errors.
 
 *Manually check that the database exists in its new location of ''/tmp/var/lib/weewx'' and that the exact same database can be seen under ''/var/lib/weewx'' - they both point to the same location. 
 *Do the same with the contents of the ''/var/www/html/weewx'' directory and the ''/tmp/var/www/html/weewx''. If there is nothing in them then perhaps weewx is just taking a while to start (date not current, downloading historical data from your weather station???)  and check again later. 
