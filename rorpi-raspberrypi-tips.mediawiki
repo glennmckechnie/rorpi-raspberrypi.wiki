@@ -7,6 +7,25 @@ I'd suggest sticking to the standard logging daemon that comes installed with yo
 I'd also suggest adding bootlogd <pre>apt-get install bootlogd</pre>for use in the early setup stages as it will catch some messages that are lost when the system switches from dmesg to the ''/var/log files''. In this case ''/var/log/boot'' will be created where it should save any ''/etc/init.d/voyage-sync'' 's messages to file and may help with possible issues associated with that startup script.
 Either way - keep an active eye on your log files - particularly ''/var/log/syslog'' for any clues to software that isn't playing well with your read-only setup
 
+====Remote logging ====
+No matter which logging daemon you use, I believe they all provide a means to remote log their output.
+
+If you run rsyslogd and have a remote Linux machine then you can redirect that log output by adding the following to the end of ''/etc/rsyslog.conf''
+<pre>
+#
+#daemon.*;mail.*;\
+#       news.err;\
+#       *.=debug;*.=info;\
+#       *.=notice;*.=warn>······|/dev/xconsole
+*.* @192.168.0.110 # this can be a fully qualified domain name, or as in this case a dotted quad (IP address)
+</pre>
+That example logs everything (*.*) to my local machine (192.168.0.110)
+===== 'action 17'=====
+and while we are here...
+If your logs are polluted with ''action 'action 17' suspended'' messages such as 
+ rsyslogd-2007: action 'action 17' suspended, next retry is Tue May 17 23:21:49 2016 [try http://www.rsyslog.com/e/2007 ]
+then comment out the xconsole lines at the bottom, as per that snippet above. After that's done, restart it (/etc/init.d/syslog restart) and they should be gone.
+
 ====busybox-syslogd====
 Using the busybox syslog daemon as a replacement for the standard installation is a good option for a read-only system as it can free a lot of memory co-opted by the /var/log directory that we boldly moved into the /tmp (tmpfs) area. Busybox-syslogd is designed to work for embedded systems and that is in affect what we are asking for with this setup.
 If you do change to it, then make sure you know how to use it effectively, especially if you need to get data from it for software ( in particular, weewx ) support.
