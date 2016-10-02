@@ -262,7 +262,7 @@ An empty directory required for the weewx webserver when it is hosted locally. T
 *'''rero -> remountro''' - convenience symlink, also aliased in your ~/.bashrc files so this and the next are optional
 *'''rerw -> remountrw''' - convenience symlink. If you want them, then create these from within the /usr/local/sbin directory as either symlinks, or hardlinks
 <pre>
-cd  /usr/local/sbin│               └── weewx/   (root/root 0755)
+cd  /usr/local/sbin
 ln -s remountro rero
 ln -s remountrw rerw
 </pre>
