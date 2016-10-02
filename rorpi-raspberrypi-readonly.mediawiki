@@ -266,7 +266,23 @@ cd  /usr/local/sbin│               └── weewx/   (root/root 0755)
 ln -s remountro rero
 ln -s remountrw rerw
 </pre>
+==Logging==
+Log files are now automatically taken care of by the '''voyage-sync''' init script. They have been moved into RAM and because voyage-sync looks after them, they are copied back onto the SDCard upon an orderly shutdown.
 
+They are hardcoded into the voyage-sync script. ie:-
+<pre>
+[...]
+SYNC_DIRS="var/log"
+</pre>
+Also see voyage-syncs configuration file in /etc/default/voyage-util
+<pre>
+[...]
+# Apart from /var/tmp and /var/log, add extra directories to allow read-write.
+# It is a space-separated list of directories for holding updates of files in
+# the directory by tmpfs/aufs/unionfs and sync back to disk before reboot.
+# List directories without leading slash!
+VOYAGE_SYNC_DIRS=""
+</pre>
 ==Completion - check weewx==
 Once all the above is in place on the system, you should be able to ''reboot'' and start up without any issues - Hah! So, if you double check your work now there may be fewer issues?
 
