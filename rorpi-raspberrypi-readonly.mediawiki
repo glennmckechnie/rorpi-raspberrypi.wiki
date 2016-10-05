@@ -6,11 +6,11 @@ Since then ''ssinfod'' has contributed a script which automates the process ie:-
 <pre>
 sudo -i
 cd /root   # on your raspberry pi system - the one you wish to convert to read only
-wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-script.sh --no-check-certificate
+wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-readonly.sh --no-check-certificate
 </pre>
 The script can then be run from the command line by typing... 
 <pre>
-  bash ./rorpi-script.sh
+  bash ./rorpi-readonly.sh
 </pre>
 
 When the script is run it will go through a few system checks and then fetch and unpack the tarball under a directory named ''rorpi-ro-setup''. It will then perform the required steps to complete this page.
@@ -74,7 +74,7 @@ cd /root   # on your raspberry pi system - the one you wish to convert to read o
  tar -zxf rorpi-ro-setup.0.xx.tar.gz
 </pre>
 
-The contents will then be found within the ''/root/rorpi-ro-setup'' directory and you can then follow the instructions below '''or''' as described in the first section above, you can run the '''rorpi-script.sh''' 
+The contents will then be found within the ''/root/rorpi-ro-setup'' directory and you can then follow the instructions below '''or''' as described in the first section above, you can run the '''rorpi-readonly.sh''' 
 
 ----
 The following list shows the contents of rorpi-ro-setup.0.xx.tar.gz which are used to create the read only system are as follows.
