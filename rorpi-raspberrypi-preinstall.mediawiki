@@ -40,7 +40,7 @@ If you are using linux to dd the file to the SDCard, and it's not working as you
  dd if=/path/to/input_file of=/dev/sdx(ie: your SDCard) conv=noerror,sync bs=4M status=prog
  sync
 </pre>
-'''Update:''' There is now a scipt '''sdcard_write_read_confirm.sh''' included in the [https://github.com/glennmckechnie/rorpi-raspberrypi/tree/master/helper-scripts helper-scripts directory] that I use to transfer my images. I find it useful when it's a long time between burns - being forgetful and all that. Enter '''bash sdcard_write_read_confirm.sh''' on the command line and it will display its usage notes.
+'''Update:''' There is now a script '''sdcard_write_read_confirm.sh''' included in the [https://github.com/glennmckechnie/rorpi-raspberrypi/tree/master/helper-scripts helper-scripts directory] that I use to transfer my images. I find it useful when it's a long time between burns - being forgetful and all that. Enter '''bash sdcard_write_read_confirm.sh''' on the command line and it will display its usage notes.
 
 ==Update the system==
 Boot it up and then do one of the following
