@@ -40,26 +40,35 @@ If you are using linux to dd the file to the SDCard, and it's not working as you
  dd if=/path/to/input_file of=/dev/sdx(ie: your SDCard) conv=noerror,sync bs=4M status=prog
  sync
 </pre>
-'''Update:''' There is now a scipt included in the [https://github.com/glennmckechnie/rorpi-raspberrypi/tree/master/helper-scripts helper-scripts directory] that I use to transfer my images. I find it useful when it's a long time between burns - being forgetful and all that.
+'''Update:''' There is now a scipt '''sdcard_write_read_confirm.sh''' included in the [https://github.com/glennmckechnie/rorpi-raspberrypi/tree/master/helper-scripts helper-scripts directory] that I use to transfer my images. I find it useful when it's a long time between burns - being forgetful and all that. Enter '''bash sdcard_write_read_confirm.sh''' on the command line and it will display its usage notes.
 
-===Update the system===
-Boot it up and then run the following commands before doing anything else to the fresh installation...
+==Update the system==
+Boot it up and then do one of the following
+
+===Use the script===
+There is now a script available in the helper-scripts directory to perform the steps outlined on this page.
+
+Running '''bash rorpi-preinstall.sh''' will give you an updated version of Raspian with the added bonus of a Weewx install. (You can edit that script and perform an automatic apt-get install, effectively answering yes to all questions, by changing  ''apt_optn=""'' to ''apt_optn="-y"''  The script also accepts the option ''noweewx'' - '''bash rorpi-preinstall.sh noweewx''' - if you wish to skip that step)
+===Do the steps manually===
+====raspi-config====
+First step is to run raspi-config and set a few things up.
+ raspi-config
+
+*The file system should have expanded to fill the drive on boot-up already, it will have been obvious on the first boot after installing Raspbian. Select the '''Expand Filesystem''' option if it didn't, or you're unsure - but don't reboot yet.
+*Select your preferred '''Boot option''' 
+*Select ''' Internationalisation Options''' as now is a very good time to set your locale, timezone etc.
+
+*Do anything else on that first menu, then go to option 9 '''Advanced Options''' and run through that list. *'''BUT DO''' go to the A3 option, '''Memory Split''' - and set the value there to 16, it's all you should need for a console setup, plus some.
+
+Once you've finished with that configuration step, it would be best to reboot the Pi and cement any changes that were made.
+====Distro update and upgrade====
+Run the following commands before doing anything else to the fresh installation...
 <pre>
 apt-get update
 apt-get dist-upgrade
 </pre>
 
-While we're here, it's worth running raspi-config and setting a few things up.
- raspi-config
-
-The file system should have expanded to fill the drive on boot-up, select the '''Expand Filesystem''' option if it didn't, or you're unsure - but don't reboot yet.
-Select your preferred '''Boot option''' then select ''' Internationalisation Options''' as now is a good time to set your locale, timezone etc.
-
-Do anything else on that first menu, then go to option 9 '''Advanced Options''' and run through that list.
-*'''BUT DO''' go to the A3 option, '''Memory Split''' - and set the value there to 16, it's all you should need for a console setup, plus some.
-Once you've finished with that configuration step, it would be best to reboot the Pi and cement any changes that were made.
-
-=== Remove systemd===
+==== Remove systemd====
 Having done the above we then remove systemd.
 
 Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d . Besides I'm way more familiar with the sysV init commands, and systemd is redundant in this case.
@@ -69,13 +78,13 @@ If you want to continue with this read only HowTo , '''and''' keep systemd on th
 So, taking selected advice from http://without-systemd.org/wiki/index.php/Main_Page we then
  apt-get install sysvinit-core sysvinit-utils
 
-reboot so that sysV can take over the init duties, then...
+reboot now so that sysV can take over the init duties, then...
 
  apt-get remove --purge --auto-remove systemd
 
 and reboot, yet again, to make sure that all is well.
 
-===Install any extras===
+====Install any extras====
 You'll need the following installed to run weewx, although sqlite3 is optional it will have its uses in managing the database. Jessie lite doesn't include rsync, so you will need to install it for use by both weewx (if that transfer option is selected) and for use by the ''/etc/init.d/voyage-sync'' script. lighttpd is the webserver.
 <pre>
 apt-get install lighttpd sqlite3 rsync
@@ -91,7 +100,7 @@ and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''.
 <pre>
  apt-get install iotop sysstat lsof # stress-ng if you want to "test" the install??
 </pre>
-===Remove any surplus packages - mostly optional===
+====Remove any surplus packages - mostly optional====
 We can remove the fake-hwclock as we have ntp running and we need the correct time for weewx to run properly. We are connected to the net aren't we? If not, you better look at installing a RTC module to be able to accurately track time. 
  apt-get purge fake-hwclock
 
@@ -112,22 +121,25 @@ apt-get -f install # while that shouldn't be required.
 apt-get autoremove # this will.
 </pre>
 
-==Install weewx==
-You can install weewx now and that will give you a standard install. There's no read-only setup done yet, that is the next step in this HowTo, so if you run it you'll be writing directly to the SDCard. But you will have a working weewx installation at the end of this section.
+===Install weewx===
+You can install weewx now and that will give you a standard Raspian/Weewx install. 
+
+There's no read-only setup done yet, that is the next step in this HowTo, so if you run it you'll be writing directly to the SDCard. But you will have a working weewx installation at the end of this section and that may well be a good thing as you can troubleshoot the installation without having the doubt that the read only setup is interfering. It shouldn't (dare I say won't!) but if you do have problems it's another thing to consider - albeit briefly - in a consuming debug process. 
+If you're an old hand with Linux and/or weewx then an install now shouldn't be any issue.
 
 The lighttpd webserver should be configured already, the database location will be generated upon the installation of weewx. These locations will be seamlessly moved to memory, or /tmp when we do the read-only setup later. The database location may require extra thought - but more on that later.
 
 Follow the instructions at http://www.weewx.com/docs/debian.htm to install the weewx package.
-Pay attention to the fact that you will probably need to run apt-get again, after you think you've installed it.
-
+Pay attention to the fact that you will probably need to run apt-get again, after you think you've installed it. So do the following...
  apt-get update
  apt-get -f install
+
 That last command should install all of the missing, but required, dependencies and it should now be running - in a fashion. See the webservers path change outlined below.
 
 If you messed up (Lat and Long Co-ords?), or want to redo the base configuration of weewx then you can run the following command at anytime. 
   dpkg-reconfigure weewx
 
-If you're running the lighttpd webserver as suggested above, you'll also need to edit /etc/weewx/weewx.conf and change the webservers path by inserting /html into the path in HTML_ROOT, as follows
+If you're running the lighttpd webserver as suggested above, you'll also need to edit /etc/weewx/weewx.conf and change the webservers path by inserting /html into the path in HTML_ROOT. If you've installed weewx with the script this change will have been made for you, if your stepping through this manually then this step is for you. ie;- do as follows...
 <pre>
 [...]
 [StdReport]
@@ -139,17 +151,27 @@ If you're running the lighttpd webserver as suggested above, you'll also need to
     HTML_ROOT = /var/www/html/weewx
 [...]
 </pre>
-Note:- Neither of those changes above will take affect until weewx is restarted. Weewx reads its main configuration file on start up only.
+Note:- Neither of those changes above will take affect until weewx is restarted. Weewx reads its main configuration file on start up only. So...
+
  sudo /etc/init.d/weewx stop
  sudo /etc/init.d/weewx start
 
-You will find excellent [http://www.weewx.com/docs.html weewx documentation] at the main weewx site http://www.weewx.com/ Visit the site and get yourself thoroughly familiar with all it can and can't do. There is also a [https://github.com/weewx/weewx/wiki wiki] where there is a page of general notes on a Pi installation. Finally some online [http://www.weewx.com/support.html support] for the tough, but well phrased, questions. (include your configs and logs!)
+You will find excellent [http://www.weewx.com/docs.html weewx documentation] at the main weewx site http://www.weewx.com/ 
+Visit the site and get yourself thoroughly familiar with all it can and can't do. There is also a [https://github.com/weewx/weewx/wiki wiki] where there is a page of general notes on a Pi installation. Finally some online [http://www.weewx.com/support.html support] for the tough, but well phrased, questions. (Always include your weewx configs and logs, no matter how trivial the question - well almost...)
 
+To capture your logfiles (syslog ) and weewx config for those questions at the weewx-user forum do the following...
+
+ cat /var/log/syslog > /tmp/weewx-syslog
+ wee_debug --info > /tmp/weewx-debug-info
+
+and attach those documents to your posting.
+
+==Finished?==
 That completes a read write, or standard installation of weewx, on a Raspberry Pi. You could stop there and have a working install, but you'd never know what you were missing out on...
 
 ==Disk access==
 ===For the finished read-write installation===
-After a couple of hours running by the new install, that was just completed above, iotop shows the disk usage as follows.
+After a couple of hours running by the new install, that was just completed above, '''iotop''' shows the disk usage as follows.
 [[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readwrite.png|iotop -oaP]]
 *[jdb2/mmcblk0p2-]... shows the system writing to the ext4 journal on our read-write / root partition, 1608Kbytes in total
 *python /usr/bin/weewx... shows 6.84Mbytes written to disk - that would be the html files and the database combined, a far smaller amount has been read - skin.conf and template files plus ???
