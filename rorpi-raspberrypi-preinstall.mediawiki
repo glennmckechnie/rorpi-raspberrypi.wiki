@@ -169,7 +169,7 @@ and attach those documents to your posting.
 ==Finished?==
 That completes a read write, or standard installation of weewx, on a Raspberry Pi. You could stop there and have a working install, but you'd never know what you were missing out on...
 
-==Disk access==
+==Disk access: viewing with iotop -oaP ==
 ===For the finished read-write installation===
 After a couple of hours running by the new install, that was just completed above, '''iotop''' shows the disk usage as follows.
 [[https://github.com/glennmckechnie/rorpi-wiki/blob/master/iotop-oaP-readwrite.png|iotop -oaP]]
