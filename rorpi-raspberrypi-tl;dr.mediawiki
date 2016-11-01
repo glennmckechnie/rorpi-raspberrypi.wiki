@@ -1,3 +1,7 @@
+==Shortcuts==
+If you know the way already, they work well. <br>If you don't, then you take your chances on what lies ahead; it might work. It might not.
+
+A fork in the path lies ahead, there may be a grue, there may not. Choose wisely...
 
 ==Install Raspian==
 Install one of the Raspian flavours available at https://www.raspberrypi.org/downloads/raspbian/
@@ -9,8 +13,7 @@ cd /root   # on your raspberry pi system - the one you wish to convert to read o
 wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-preinstall.sh --no-check-certificate
 </pre>
 
-Run '''bash rorpi-preinstall.sh'''
-
+Run '''bash rorpi-preinstall.sh'''<br>
 Pay attention to the output.
 
 ==Make the system read-only==
@@ -20,13 +23,12 @@ cd /root   # on your raspberry pi system - the one you wish to convert to read o
 wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-readonly.sh --no-check-certificate
 </pre>
 
-Run '''bash rorpi-readonly.sh'''
-
+Run '''bash rorpi-readonly.sh'''<br>
 Pay attention to the output.
 
 == Problems? ==
 
-[https://github.com/glennmckechnie/rorpi-raspberrypi/wiki Read the wiki notes.]
+Go back and continue reading [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/Rorpi-Home#Run_a_Raspberry_Pi_in_readonly_mode the wiki notes.]
 
 Yep, they are long - for a reason. Take your time, read them with a smile.
 
@@ -37,7 +39,7 @@ Wow! Bonus points!!
 But go back and [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki read the wiki notes] sometime. Humour me.
 
 === Still stumped? ===
-[https://groups.google.com/forum/#!forum/rorpi-discussion Visit the google group]
+[https://github.com/glennmckechnie/rorpi-raspberrypi/wiki/Rorpi-Home#Discussion_group Visit the google group]
 
 == Feedback ==
 [https://groups.google.com/forum/#!forum/rorpi-discussion Same group]
