@@ -9,7 +9,7 @@ Install one of the Raspian flavours available at https://www.raspberrypi.org/dow
 == Update and install weewx ==
 <pre>
 sudo -i
-cd /root   # on your raspberry pi system - the one you wish to convert to read only
+cd /root   # on your brand new raspberry pi system - untouched until now!
 wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-preinstall.sh --no-check-certificate
 </pre>
 
