@@ -47,8 +47,15 @@ Boot it up and then do one of the following
 
 ===Use the script===
 There is now a script available in the helper-scripts directory to perform the steps outlined on this page.
+<pre>
+sudo -i
+cd /root   # on your raspberry pi system - the one you wish to convert to read only
+wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-preinstall.sh --no-check-certificate
+</pre>
 
-Running '''bash rorpi-preinstall.sh''' will give you an updated version of Raspian with the added bonus of a Weewx install. (You can edit that script and perform an automatic apt-get install, effectively answering yes to all questions, by changing  ''apt_optn=""'' to ''apt_optn="-y"''  The script also accepts the option ''noweewx'' - '''bash rorpi-preinstall.sh noweewx''' - if you wish to skip that step)
+
+Running '''bash rorpi-preinstall.sh''' will give you an updated version of Raspian with the added bonus of a Weewx install.
+* (You can edit that script and perform an automatic apt-get install, effectively answering yes to all questions, by changing  ''apt_optn=""'' to ''apt_optn="-y"''  The script also accepts the option ''noweewx'' - '''bash rorpi-preinstall.sh noweewx''' - if you wish to skip that step)
 ===Do the steps manually===
 ====raspi-config====
 First step is to run raspi-config and set a few things up.
