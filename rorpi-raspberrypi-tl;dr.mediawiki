@@ -3,8 +3,18 @@ If you know the way already, they work well. <br>If you don't, then you take you
 
 A fork in the path lies ahead, there may be a grue, there may not. Choose wisely...
 
+
 ==Install Raspian==
-Install one of the Raspian flavours available at https://www.raspberrypi.org/downloads/raspbian/
+Install one of the Raspian flavours available at https://www.raspberrypi.org/downloads/raspbian/ onto the Raspberry Pi's SDCard.
+
+You may find the following script useful to help complete that process, otherwise just follow the directions from the download site.
+<pre>
+wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/sdcard_write_read_confirm.sh --no-check-certificate
+</pre>
+If you run that as an unprivileged user, you'll need to setup sudo permissions. Otherwise user root.
+
+Run '''bash sdcard_write_read_confirm.sh'''<br>
+Pay ''close'' attention to the output of that script. The instructions and cautions are within it, the safety catch is at your fingertips.
 
 == Update and install weewx ==
 <pre>
