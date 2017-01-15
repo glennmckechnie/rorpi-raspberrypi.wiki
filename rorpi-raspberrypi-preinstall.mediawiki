@@ -118,9 +118,9 @@ dpkg --get-selections > ~/`date +%Y%m%d%H%M`-`hostname`-package-selections
 
 I've removed the following and am happy with the result. A lot of these are not installed with the lite version but I'm sure you'll work it out.
 <pre>
-apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common\
-lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy\
-libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common\
+apt-get purge wolfram-engine desktop-base lightdm lxappearance lxde-common \
+lxde-icon-theme lxinput lxpanel lxrandr  lxtask lxterminal triggerhappy \
+libreoffice-core libreoffice-common libreoffice-style-galaxy samba-common \
 samba-libs squeak-plugins-scratch squeak-vm supercollider
 
 apt-get -f install # while that shouldn't be required.
@@ -136,12 +136,17 @@ If you're an old hand with Linux and/or weewx then an install now shouldn't be a
 
 The lighttpd webserver should be configured already, the database location will be generated upon the installation of weewx. These locations will be seamlessly moved to memory, or /tmp when we do the read-only setup later. The database location may require extra thought - but more on that later.
 
-Follow the instructions at http://www.weewx.com/docs/debian.htm to install the weewx package.
-Pay attention to the fact that you will probably need to run apt-get again, after you think you've installed it. So do the following...
+Follow the instructions at http://www.weewx.com/docs/debian.htm to install the weewx package manually.
+If you use this method, you will probably need to run apt-get again, even after you think you've succesfully installed it. So do the following...
  apt-get update
  apt-get -f install
-
 That last command should install all of the missing, but required, dependencies and it should now be running - in a fashion. See the webservers path change outlined below.
+
+Alternatively, you can setup apt to use the weewx apt repository as described at http://www.weewx.com/docs/apt-get.htm
+<pre>
+curl -s http://weewx.com/keys.html | sudo apt-key add -
+echo "deb [arch=all] http://weewx.com/apt/ squeeze main" | sudo tee /etc/apt/sources.list.d/weewx.list
+</pre>
 
 If you messed up (Lat and Long Co-ords?), or want to redo the base configuration of weewx then you can run the following command at anytime. 
   dpkg-reconfigure weewx
