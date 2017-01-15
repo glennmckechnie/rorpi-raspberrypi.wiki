@@ -65,7 +65,7 @@ First step is to run raspi-config and set a few things up.
 *Select your preferred '''Boot option''' 
 *Select ''' Internationalisation Options''' as now is a very good time to set your locale, timezone etc.
 
-*Do anything else on that first menu, then go to option 9 '''Advanced Options''' and run through that list. *'''BUT DO''' go to the A3 option, '''Memory Split''' - and set the value there to 16, it's all you should need for a console setup, plus some.
+*Do anything else on that first menu, then go to '''Advanced Options''' and run through that list. *'''BUT DO''' go to the option, '''Memory Split''' - and set the value there to 16, it's all you should need for a console setup, plus some.
 
 Once you've finished with that configuration step, it would be best to reboot the Pi and cement any changes that were made.
 ====Distro update and upgrade====
@@ -75,8 +75,10 @@ apt-get update
 apt-get dist-upgrade
 </pre>
 
-==== Remove systemd====
-Having done the above we then remove systemd.
+==== Remove systemd, or not?====
+Having done the above we can then remove systemd.
+
+The rorpi-preinstall.sh script has an option to retain systemd, While that's a work in progress at the moment, the choice is still yours. Keep or remove. You decide, but I know for certain the sysV method outlined below does work.
 
 Not that I have anything against systemd, but in this case we are using quite a few init (sysV) commands and I feel we don't need systemd bobbing up offering advice like clippy did, and it does when you start using update-rc.d . Besides I'm way more familiar with the sysV init commands, and systemd is redundant in this case.
 
