@@ -109,9 +109,61 @@ and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''.
 <pre>
  apt-get install iotop sysstat lsof # stress-ng if you want to "test" the install??
 </pre>
+====Time keeping====
+Installing ntp will gaurantee the current time if you have a working internet connection. Weewx needs sane and consistent time to start properly, let alone keep records with meaningful timestamps. 
+=====RTC (Optional) =====
+If you can't always access time servers, or your network is flaky, it would pay to look at installing a RTC module to keep sane time. If the pi reboots after a power outage, perhaps while the network is still out, a RTC can step in and keep the records flowing.
+
+If you are going to install the optional RTC module then you may as well fetch i2c-tools now as it's used later. 
+ apt-get install i2c-tools
+
+This tutorial should work to setup a [https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi RTC for non systemd setups] 
+
+For later (Dec 2016 on) Raspian Jessies, in particular if they are running systemd, you may have trouble with rc.local executing (it's basically deprecated), thus the clock installation outlined above will not behave as described.
+
+Based on the tutorial linked above, and using systemd, I found that ignoring rc.local completely and instead adding the above mentioned string ''' echo ds1307 0x68 > /sys/class/i2c-adapter/i2c-1/new_device'''to the top of the ''/lib/udev/hwclock-set'' file along with commenting out the systemd check straight after it worked. Making this change ensures that when the pi boots, '''without''' a working network connection, the RTC clock would be be configured and usable. (Obviously it needs to be primed once... with hwclock -w)
+<pre>
+read only : root@raspberrypi:~# head /lib/udev/hwclock-set 
+#!/bin/sh
+# Reset the System Clock to UTC if the hardware clock from which it
+# was copied by the kernel was in localtime.
+
+dev=$1
+echo ds1307 0x68 > /sys/class/i2c-adapter/i2c-1/new_device
+
+#if [ -e /run/systemd/system ] ; then
+#    exit 0
+#fi
+</pre>
+
+In addition, adding '''dtoverlay=i2c-rtc,ds1307''' at the end of the /boot/config.txt file worked. (I used an ebay ds3231 RTC). This seems redundant when a similar stanza is added to /etc/modules (from the tutorial above) but I found both were needed.
+<pre>
+read only : root@raspberrypi:~# tail /boot/config.txt 
+
+# Additional overlays and parameters are documented /boot/overlays/README
+
+# Enable audio (loads snd_bcm2835)
+dtparam=audio=on
+gpu_mem=16
+enable_uart=1
+
+# raspberrypi.org Howto:jessie,RTC,hwclock
+dtoverlay=i2c-rtc,ds1307
+</pre>
+
+Whatever you do, make sure the RTC clock fires up after a fresh boot, one without a network connected. It's easy to get it to run normally, and survive a reboot, but the acid test is to emulate a broken network. If it works with that then it can be truly considered a backup clock!
+
+Finally, when testing the RTC config as above; do yourself a favour and add
+<pre>
+date
+hwclock -r
+</pre>
+to the end of your ~/.bashrc file. It speeds up the testing somewhat. When you're rebooting, waiting, logging in,  tweaking, repeating, it sure helps the process to see at glance, what part broke.
 ====Remove any surplus packages - mostly optional====
-We can remove the fake-hwclock as we have ntp running and we need the correct time for weewx to run properly. We are connected to the net aren't we? If not, you better look at installing a RTC module to be able to accurately track time. 
+We can remove the fake-hwclock now that we have ntp running and backed up with aand we need the correct time for weewx to run properly 
+(accurate records do require accurate, or at least consistent, time). 
  apt-get purge fake-hwclock
+=====Trimming=====
 
 You may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages but in the end it's all your choice. To help with that decision (either now or later) run the following and look at the contents of the generated text file. That's what apt has installed on your system.
 <pre>
