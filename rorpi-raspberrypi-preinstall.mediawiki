@@ -117,11 +117,13 @@ If you can't always access time servers, or your network is flaky, it would pay 
 If you are going to install the optional RTC module then you may as well fetch i2c-tools now as it's used later. 
  apt-get install i2c-tools
 
-This tutorial should work to setup a [https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi RTC for non systemd setups] 
+This is an older tutorial that worked to setup a [https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi RTC for non systemd setups.] 
 
-For later (Dec 2016 on) Raspian Jessies, in particular if they are running systemd, you may have trouble with rc.local executing (it's basically deprecated), thus the clock installation outlined above will not behave as described.
+For later (Dec 2016 on) Raspian Jessies, in particular if they are running systemd, you may have trouble with rc.local executing (it's basically deprecated) and along with other subtle changes, the clock installation outlined above will not work.
+A better (working!) method is outlined at [https://github.com/weewx/weewx/wiki/pi-RTC-with-raspbian-jessie the weewx wiki] and my notes below summarize the changes required.
 
-Based on the tutorial linked above, and using systemd, I found that ignoring rc.local completely and instead adding the above mentioned string ''' echo ds1307 0x68 > /sys/class/i2c-adapter/i2c-1/new_device'''to the top of the ''/lib/udev/hwclock-set'' file along with commenting out the systemd check straight after it worked. Making this change ensures that when the pi boots, '''without''' a working network connection, the RTC clock would be be configured and usable. (Obviously it needs to be primed once... with hwclock -w)
+
+So, based on the first (older) tutorial linked above, and when using systemd, I found that ignoring rc.local completely and instead  commenting out the systemd check at the top of the ''/lib/udev/hwclock-set'' file worked. 
 <pre>
 read only : root@raspberrypi:~# head /lib/udev/hwclock-set 
 #!/bin/sh
@@ -129,14 +131,13 @@ read only : root@raspberrypi:~# head /lib/udev/hwclock-set
 # was copied by the kernel was in localtime.
 
 dev=$1
-echo ds1307 0x68 > /sys/class/i2c-adapter/i2c-1/new_device
 
 #if [ -e /run/systemd/system ] ; then
 #    exit 0
 #fi
 </pre>
 
-In addition, adding '''dtoverlay=i2c-rtc,ds1307''' at the end of the /boot/config.txt file worked. (I used an ebay ds3231 RTC). This seems redundant when a similar stanza is added to /etc/modules (from the tutorial above) but I found both were needed.
+In addition, adding '''dtoverlay=i2c-rtc,ds3231''' at the end of the /boot/config.txt file worked. (I used an ebay ds3231 RTC). This replaces the additions to /etc/modules (from the tutorial above).
 <pre>
 read only : root@raspberrypi:~# tail /boot/config.txt 
 
@@ -148,7 +149,7 @@ gpu_mem=16
 enable_uart=1
 
 # raspberrypi.org Howto:jessie,RTC,hwclock
-dtoverlay=i2c-rtc,ds1307
+dtoverlay=i2c-rtc,ds3231
 </pre>
 
 Whatever you do, make sure the RTC clock fires up after a fresh boot, one without a network connected. It's easy to get it to run normally, and survive a reboot, but the acid test is to emulate a broken network. If it works with that then it can be truly considered a backup clock!
