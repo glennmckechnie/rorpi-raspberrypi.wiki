@@ -1,5 +1,5 @@
 ==Shortcuts==
-If you know the way already, they work well. <br>If you don't, then you take your chances on what lies ahead; it might work. It might not.
+If you know the path already, shortcuts work well. <br>If you don't, then you take your chances on what lies ahead; it might work. It might not.
 
 A fork in the path lies ahead, there may be a grue, there may not. Choose wisely...
 
@@ -31,7 +31,7 @@ Pay attention to the output.
 sudo -i
 cd /root   # on your raspberry pi system - the one you wish to convert to read only
 wget https://raw.githubusercontent.com/glennmckechnie/rorpi-raspberrypi/master/helper-scripts/rorpi-readonly.sh --no-check-certificate
-</pre>
+</pre>way
 
 Run '''bash rorpi-readonly.sh'''<br>
 Pay attention to the output.
@@ -44,7 +44,7 @@ Yep, they are long - for a reason. Take your time, read them with a smile.
 
 === No Problems!? ===
 
-Wow! Bonus points!!
+Good! Bonus points!!
 
 But go back and [https://github.com/glennmckechnie/rorpi-raspberrypi/wiki read the wiki notes] sometime. Humour me.
 
