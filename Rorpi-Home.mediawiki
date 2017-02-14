@@ -100,6 +100,12 @@ Remember, memory is limited, and the tmpfs is allowed to lay claim to all its al
 
 I may seem to be preaching about a solely read-only set up. In truth this is only a means to an end and any combination that works for you is the best one. The critical database can share another drive, or have a drive all to itself, along with its own dedicated backup script, all without breaking any faith or vows. This can and should be better than your existing run of the mill, blind faith, setup?
 
+===Did someone say Backups?===
+
+Hah, took a while but it's here at last - and all provided by weewx itself.
+
+[https://github.com/weewx/weewx/wiki/Using-the-RSYNC-skin-as-a-backup-solution Using the RSYNC skin as a backup solution]
+
 === What's left ===
 
 Don't know. but a watchful eye won't go amiss, just as for any system.
