@@ -95,7 +95,7 @@ and then edit it, ''skins/Rsyncsql/skin.conf''  to add the following after the c
 ===Create the password-less access===
 Finally create the password-less access for the remote user, from the local root (the account weewx is running as and for most users that will be root)
 
-When asked for the passphrase, just hit enter. If you're worried about security then investigate running weewx with a less privileged user - see [[Run as a non root user]]
+When asked for the passphrase, just hit enter. If you're worried about security then investigate running weewx with a less privileged user - see [https://github.com/weewx/weewx/wiki/Run-as-a-non-root-user Run as a non root user]
 
 Do this (use your own account!)...
 <pre>
