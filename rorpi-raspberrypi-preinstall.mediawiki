@@ -62,7 +62,7 @@ First step is to run raspi-config and set a few things up.
  raspi-config
 
 *The file system should have expanded to fill the drive on boot-up already, it will have been obvious on the first boot after installing Raspbian. Select the '''Expand Filesystem''' option if it didn't, or you're unsure - but don't reboot yet.
-*Select your preferred '''Boot option''' 
+*Select your preferred '''Boot option''' where you're looking at either one of the console options B1 or B2. Desktop is not an option without extra work on your part.
 *Select ''' Internationalisation Options''' as now is a very good time to set your locale, timezone etc.
 
 *Do anything else on that first menu, then go to '''Advanced Options''' and run through that list. *'''BUT DO''' go to the option, '''Memory Split''' - and set the value there to 16, it's all you should need for a console setup, plus some.
