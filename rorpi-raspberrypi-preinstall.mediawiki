@@ -110,8 +110,8 @@ and these for system stats and testing ''iotop'', ''iostat'' and ''lsof''.
  apt-get install iotop sysstat lsof # stress-ng if you want to "test" the install??
 </pre>
 ====Time keeping====
-Installing ntp will gaurantee the current time if you have a working internet connection. Weewx needs sane and consistent time to start properly, let alone keep records with meaningful timestamps. 
-=====RTC (Optional) =====
+Installing ntp will guarantee the current time if you have a working internet connection. Weewx needs sane and consistent time to start properly, let alone keep records with meaningful timestamps. 
+=====RTC (Optional, but highly recommended) =====
 If you can't always access time servers, or your network is flaky, it would pay to look at installing a RTC module to keep sane time. If the pi reboots after a power outage, perhaps while the network is still out, a RTC can step in and keep the records flowing.
 
 If you are going to install the optional RTC module then you may as well fetch i2c-tools now as it's used later. 
@@ -160,10 +160,13 @@ date
 hwclock -r
 </pre>
 to the end of your ~/.bashrc file. It speeds up the testing somewhat. When you're rebooting, waiting, logging in,  tweaking, repeating, it sure helps the process to see at glance, what part broke.
-====Remove any surplus packages - mostly optional====
-We can remove the fake-hwclock now that we have ntp running and backed up with aand we need the correct time for weewx to run properly 
-(accurate records do require accurate, or at least consistent, time). 
+
+
+Now that we have ntp running and supplying the correct time to the RTC and because we need the correct time to allow weewx to run properly (accurate records do require accurate, or at least consistent, time), we will remove the fake-hwclock.
+ 
  apt-get purge fake-hwclock
+
+====Remove any surplus packages - mostly optional====
 =====Trimming=====
 
 You may want to trim any packages you know won't be used. There's a lots of advice and opinions about redundant packages but in the end it's all your choice. To help with that decision (either now or later) run the following and look at the contents of the generated text file. That's what apt has installed on your system.
