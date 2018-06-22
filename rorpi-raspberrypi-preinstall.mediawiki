@@ -84,7 +84,7 @@ Not that I have anything against systemd, but in this case we are using quite a 
 
 If you want to continue with this read only HowTo , '''and''' keep systemd on the system then let me know how it goes, and what mods to make. I don't recall any one saying '''Don't''' and I believe it is worth trying, if only to make the process easier - plus it's probably inevitable at sometime soon. King Canute and tides(or waves) comes to mind.
 
-So, taking selected advice from http://without-systemd.org/wiki/index.php/Main_Page we then
+So, taking selected advice from http://without-systemd.org/wiki/index.php/Main_Page (specifically http://without-systemd.org/wiki/index.php/How_to_remove_systemd_from_a_Debian_jessie/sid_installation)  we then
  apt-get install sysvinit-core sysvinit-utils
 
 reboot now so that sysV can take over the init duties, then...
